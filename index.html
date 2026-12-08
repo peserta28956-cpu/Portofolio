@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Portofolio Profesional | Personal Branding & Karya</title>
+    <meta name="description" content="Portofolio pribadi profesional yang menampilkan perjalanan pendidikan, keahlian, pengalaman, karya kreatif, prestasi, sertifikat, dan publikasi.">
+    <meta name="keywords" content="Portofolio, Personal Branding, Desain Grafis, Pengembangan Web, Pendidikan, Karya Kreatif">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7d2ae8', /* Canva Purple */
+                            700: '#6d28d9',
+                            800: '#2e1065',
+                            900: '#18191b', /* Canva Dark Surface */
+                            950: '#0f1012', /* Canva Deep Canvas */
+                        },
+                        sky: {
+                            50: '#ecfeff',
+                            400: '#22d3ee',
+                            500: '#00c4cc', /* Canva Cyan */
+                            600: '#00a3ad',
+                            700: '#0e7490',
+                        },
+                        gold: {
+                            400: '#f472b6',
+                            500: '#ec4899',
+                            600: '#db2777',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- html2pdf untuk fitur Download CV PDF nyata -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        /* Kustomisasi Scrollbar & Animasi */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* Animasi Reveal saat Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism Navbar */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .dark .glass-nav {
+            background: rgba(24, 25, 27, 0.88);
+        }
+
+        /* Canva Signature Gradient & Canvas Grid Pattern */
+        .canva-gradient {
+            background: linear-gradient(135deg, #00c4cc 0%, #5a32fa 50%, #7d2ae8 100%);
+        }
+        .canva-text-gradient {
+            background: linear-gradient(135deg, #00c4cc 0%, #7d2ae8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .canva-canvas-bg {
+            background-color: #f8f9fb;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .dark .canva-canvas-bg {
+            background-color: #0f1012;
+            background-image: radial-gradient(#27272a 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Loading Screen */
+        #loader {
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        
+        /* Aspect Ratio Helper */
+        .aspect-card {
+            aspect-ratio: 16 / 10;
+        }
+        .aspect-cert {
+            aspect-ratio: 4 / 3;
+        }
+    </style>
+</head>
+<body class="canva-canvas-bg text-slate-800 dark:text-slate-200 font-sans antialiased transition-colors duration-300 selection:bg-[#00c4cc] selection:text-white">
+
+    <!-- LOADING SCREEN RINGAN -->
+    <div id="loader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white dark:bg-navy-950">
+        <div class="w-12 h-12 border-4 border-purple-100 dark:border-navy-800 border-t-[#00c4cc] border-r-[#7d2ae8] rounded-full animate-spin"></div>
+        <p class="mt-4 text-sm font-semibold canva-text-gradient tracking-wider uppercase">Memuat Studio Portofolio...</p>
+    </div>
+
+    <!-- TOAST NOTIFICATION (Pengganti alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN UTAMA (PUBLIC PORTFOLIO VIEW)                                 -->
+    <!-- ===================================================================== -->
+    <div id="public-view" class="block">
+        
+        <!-- STICKY NAVBAR -->
+        <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-200/80 dark:border-navy-800/80 transition-all duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16 md:h-20">
+                    <!-- Brand / Logo -->
+                    <a href="#home" onclick="navigateToSection('home'); return false;" class="flex items-center gap-2.5 group">
+                        <div class="w-9 h-9 rounded-full canva-gradient text-white flex items-center justify-center font-heading font-extrabold text-base shadow-md group-hover:scale-105 transition-transform">
+                            <span id="nav-initials">NP</span>
+                        </div>
+                        <span id="nav-brand-name" class="font-heading font-bold text-lg tracking-tight text-slate-900 dark:text-white">Nama Profesional</span>
+                    </a>
+
+                    <!-- Desktop Menu -->
+                    <nav class="hidden xl:flex items-center gap-1 text-sm font-medium">
+                        <a href="#home" data-target="home" class="nav-link px-3 py-2 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-navy-800 transition-colors">Beranda</a>
+                        <a href="#about" data-target="about" class="nav-link px-3 py-2 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-navy-800 transition-colors">Tentang</a>
+                        <a href="#skills" data-target="skills" class="nav-link px-3 py-2 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-navy-800 transition-colors">Keahlian</a>
+                        <a href="#education" data-target="education" class="nav-link px-3 py-2 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-navy-800 transition-colors">Pendidikan</a>
+                        <a href="#experience" data-target="experience" class="nav-link px-3 py-2 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-navy-800 transition-colors">Pengalaman</a>
+                        <a href="#projects" data-target="projects" class="nav-link px-3 py-2 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-navy-800 transition-colors">Karya</a>
+                        <a href="#achievements" data-target="achievements" class="nav-link px-3 py-2 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-navy-800 transition-colors">Prestasi</a>
+                        <a href="#certificates" data-target="certificates" class="nav-link px-3 py-2 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-navy-800 transition-colors">Sertifikat</a>
+                        <a href="#organization" data-target="organization" class="nav-link px-3 py-2 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-navy-800 transition-colors">Organisasi</a>
+                        <a href="#publications" data-target="publications" class="nav-link px-3 py-2 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-navy-800 transition-colors">Publikasi</a>
+                        <a href="#contact" data-target="contact" class="nav-link px-3 py-2 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-navy-800 transition-colors">Kontak</a>
+                    </nav>
+
+                    <!-- Action Buttons (Theme, Share, Admin, Mobile Menu) -->
+                    <div class="flex items-center gap-2">
+                        <button onclick="shareWebsite()" title="Bagikan Website" class="p-2.5 rounded-xl text-slate-600 hover:bg-purple-50 hover:text-[#7d2ae8] dark:text-slate-300 dark:hover:bg-navy-800 transition-colors">
+                            <i data-lucide="share-2" class="w-4 h-4"></i>
+                        </button>
+                        <button id="theme-toggle" title="Ganti Tema Gelap/Terang" class="p-2.5 rounded-xl text-slate-600 hover:bg-purple-50 hover:text-[#7d2ae8] dark:text-slate-300 dark:hover:bg-navy-800 transition-colors">
+                            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-[#00c4cc]"></i>
+                        </button>
+                        <button onclick="toggleAdminView(true)" title="Panel Admin" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold canva-gradient text-white hover:opacity-90 transition-all shadow-sm">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Admin</span>
+                        </button>
+                        <button id="mobile-menu-btn" class="xl:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-navy-800">
+                            <i data-lucide="menu" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Drawer Menu -->
+            <div id="mobile-menu" class="hidden xl:hidden bg-white dark:bg-navy-900 border-b border-slate-200 dark:border-navy-800 px-4 pt-2 pb-5 shadow-lg">
+                <div class="grid grid-cols-2 gap-1 text-sm font-medium">
+                    <a href="#home" data-target="home" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800">Beranda</a>
+                    <a href="#about" data-target="about" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800">Tentang Saya</a>
+                    <a href="#skills" data-target="skills" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800">Keahlian</a>
+                    <a href="#education" data-target="education" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800">Pendidikan</a>
+                    <a href="#experience" data-target="experience" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800">Pengalaman</a>
+                    <a href="#projects" data-target="projects" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800">Karya & Proyek</a>
+                    <a href="#achievements" data-target="achievements" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800">Prestasi</a>
+                    <a href="#certificates" data-target="certificates" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800">Sertifikat</a>
+                    <a href="#organization" data-target="organization" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800">Organisasi</a>
+                    <a href="#publications" data-target="publications" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800">Publikasi</a>
+                    <a href="#contact" data-target="contact" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800">Kontak</a>
+                    <button onclick="toggleAdminView(true)" class="col-span-2 mt-2 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl canva-gradient text-white font-semibold">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i> Masuk Panel Admin
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- A. HERO / BERANDA (TAMPILAN AWAL HANYA BERISI IDENTITAS & DIREKTORI MENU) -->
+        <section id="home" class="page-section pt-28 pb-16 md:pt-36 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Teks Identitas -->
+                <div class="lg:col-span-7 space-y-6 reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-navy-900 border border-purple-200 dark:border-purple-800/60 text-[#7d2ae8] dark:text-[#00c4cc] text-xs font-semibold tracking-wide shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-[#00c4cc] animate-ping"></span>
+                        <span id="hero-badge">[Placeholder: Tersedia untuk Kolaborasi & Proyek]</span>
+                    </div>
+
+                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white leading-tight tracking-tight">
+                        Halo, Saya <br>
+                        <span id="hero-name" class="canva-text-gradient">[Nama Lengkap Anda]</span>
+                    </h1>
+
+                    <p id="hero-profession" class="text-lg sm:text-xl font-bold text-[#7d2ae8] dark:text-[#00c4cc]">
+                        [Placeholder: Pendidik / Desainer Media Digital / Pengembang Web]
+                    </p>
+
+                    <p id="hero-bio" class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        [Placeholder: Deskripsi singkat profesional mengenai fokus keahlian Anda dalam menggabungkan inovasi teknologi, desain visual, dan pengembangan edukasi untuk menciptakan solusi yang berdampak.]
+                    </p>
+
+                    <blockquote class="border-l-4 border-[#00c4cc] pl-4 py-2.5 italic text-slate-700 dark:text-slate-300 text-sm sm:text-base bg-white dark:bg-navy-900/90 rounded-r-2xl shadow-sm">
+                        "<span id="hero-motto">[Placeholder Motto Hidup: Berkarya dengan integritas, berinovasi tanpa henti, dan memberi manfaat nyata bagi sesama.]</span>"
+                    </blockquote>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button onclick="navigateToSection('projects')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl canva-gradient hover:opacity-95 text-white font-semibold text-sm shadow-lg shadow-purple-500/25 transition-all hover:-translate-y-0.5">
+                            <span>Lihat Portofolio</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="navigateToSection('contact')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-navy-900 text-slate-900 dark:text-white border border-slate-200 dark:border-zinc-700 hover:border-[#7d2ae8] dark:hover:border-[#00c4cc] font-semibold text-sm shadow-sm transition-all hover:-translate-y-0.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-[#7d2ae8] dark:text-[#00c4cc]"></i>
+                            <span>Hubungi Saya</span>
+                        </button>
+                        <button onclick="downloadCVPDF()" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-cyan-50 dark:bg-cyan-950/40 text-cyan-800 dark:text-[#00c4cc] border border-cyan-200 dark:border-cyan-800/60 hover:bg-cyan-100 dark:hover:bg-cyan-900/40 font-semibold text-sm transition-all">
+                            <i data-lucide="file-down" class="w-4 h-4"></i>
+                            <span>Unduh CV (PDF)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Foto Profil Hero (Dengan Bingkai Seleksi Khas Kanvas Canva) -->
+                <div class="lg:col-span-5 flex justify-center reveal">
+                    <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
+                        <!-- Dekorasi Gradien Latar -->
+                        <div class="absolute -inset-2 canva-gradient rounded-3xl rotate-3 opacity-20 blur-md"></div>
+                        <!-- Bounding Box Khas Editor Canva -->
+                        <div class="absolute -inset-2.5 border-2 border-[#00c4cc] rounded-3xl pointer-events-none">
+                            <span class="w-3.5 h-3.5 bg-white border-2 border-[#00c4cc] rounded-full absolute -top-2 -left-2 shadow"></span>
+                            <span class="w-3.5 h-3.5 bg-white border-2 border-[#00c4cc] rounded-full absolute -top-2 -right-2 shadow"></span>
+                            <span class="w-3.5 h-3.5 bg-white border-2 border-[#00c4cc] rounded-full absolute -bottom-2 -left-2 shadow"></span>
+                            <span class="w-3.5 h-3.5 bg-white border-2 border-[#00c4cc] rounded-full absolute -bottom-2 -right-2 shadow"></span>
+                        </div>
+                        
+                        <!-- Kontainer Foto -->
+                        <div class="relative w-full h-full rounded-2xl overflow-hidden bg-white dark:bg-navy-900 shadow-xl">
+                            <img id="hero-photo" src="https://placehold.co/600x600/7d2ae8/ffffff?text=Foto+Profil+Profesional" alt="Foto Profil Profesional" class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105" onerror="this.src='https://placehold.co/600x600/7d2ae8/ffffff?text=Foto+Profil'">
+                        </div>
+
+                        <!-- Floating Badge -->
+                        <div class="absolute -bottom-5 -left-4 bg-white dark:bg-navy-900 p-4 rounded-2xl shadow-xl border border-purple-100 dark:border-zinc-800 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl canva-gradient text-white flex items-center justify-center shadow-sm">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Status Profesional</p>
+                                <p id="hero-status-text" class="text-sm font-bold text-slate-900 dark:text-white">[Placeholder: Terverifikasi]</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIREKTORI MENU EKSPLORASI PORTOFOLIO (KLIK UNTUK MASUK KE MASING-MASING BAGIAN) -->
+            <div class="mt-16 sm:mt-20 reveal">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-[#7d2ae8] dark:text-[#00c4cc]">Direktori Portofolio</span>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Pilih Menu untuk Menjelajahi</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Klik salah satu kartu menu di bawah untuk membuka detail informasinya.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <!-- Menu 1: Tentang Saya -->
+                    <button onclick="navigateToSection('about')" class="group text-left bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200/80 dark:border-zinc-800 hover:border-[#00c4cc] shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-cyan-50 dark:bg-cyan-950/50 text-[#00c4cc] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <i data-lucide="user" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white group-hover:text-[#7d2ae8] dark:group-hover:text-[#00c4cc] transition-colors">Tentang Saya</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Profil diri, latar belakang, visi misi, & nilai hidup.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold text-[#7d2ae8] dark:text-[#00c4cc]">
+                            <span>Buka Menu</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </button>
+
+                    <!-- Menu 2: Keahlian -->
+                    <button onclick="navigateToSection('skills')" class="group text-left bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200/80 dark:border-zinc-800 hover:border-[#7d2ae8] shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-[#7d2ae8] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white group-hover:text-[#7d2ae8] dark:group-hover:text-[#00c4cc] transition-colors">Keahlian</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Hard skills, soft skills, teknis, digital, & kreatif.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold text-[#7d2ae8] dark:text-[#00c4cc]">
+                            <span>Buka Menu</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </button>
+
+                    <!-- Menu 3: Pendidikan -->
+                    <button onclick="navigateToSection('education')" class="group text-left bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200/80 dark:border-zinc-800 hover:border-[#00c4cc] shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-950/50 text-sky-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white group-hover:text-[#7d2ae8] dark:group-hover:text-[#00c4cc] transition-colors">Pendidikan</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Linimasa riwayat studi & pencapaian akademik.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold text-[#7d2ae8] dark:text-[#00c4cc]">
+                            <span>Buka Menu</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </button>
+
+                    <!-- Menu 4: Pengalaman -->
+                    <button onclick="navigateToSection('experience')" class="group text-left bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200/80 dark:border-zinc-800 hover:border-[#7d2ae8] shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <i data-lucide="briefcase" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white group-hover:text-[#7d2ae8] dark:group-hover:text-[#00c4cc] transition-colors">Pengalaman</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1"><span id="stat-experience" class="font-bold">0</span> rekam jejak kerja, mengajar, PPL, & kolaborasi.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold text-[#7d2ae8] dark:text-[#00c4cc]">
+                            <span>Buka Menu</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </button>
+
+                    <!-- Menu 5: Karya & Proyek -->
+                    <button onclick="navigateToSection('projects')" class="group text-left bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200/80 dark:border-zinc-800 hover:border-[#00c4cc] shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl canva-gradient text-white flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-sm">
+                                <i data-lucide="layers" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white group-hover:text-[#7d2ae8] dark:group-hover:text-[#00c4cc] transition-colors">Karya & Proyek</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1"><span id="stat-projects" class="font-bold">0</span> galeri karya desain, web, foto, video, & edukasi.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold text-[#7d2ae8] dark:text-[#00c4cc]">
+                            <span>Buka Galeri</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </button>
+
+                    <!-- Menu 6: Prestasi -->
+                    <button onclick="navigateToSection('achievements')" class="group text-left bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200/80 dark:border-zinc-800 hover:border-amber-500 shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <i data-lucide="trophy" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white group-hover:text-[#7d2ae8] dark:group-hover:text-[#00c4cc] transition-colors">Prestasi</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1"><span id="stat-achievements" class="font-bold">0</span> penghargaan tingkat daerah hingga nasional.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold text-[#7d2ae8] dark:text-[#00c4cc]">
+                            <span>Buka Menu</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </button>
+
+                    <!-- Menu 7: Sertifikat -->
+                    <button onclick="navigateToSection('certificates')" class="group text-left bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200/80 dark:border-zinc-800 hover:border-pink-500 shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-pink-50 dark:bg-pink-950/50 text-pink-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <i data-lucide="file-badge" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white group-hover:text-[#7d2ae8] dark:group-hover:text-[#00c4cc] transition-colors">Sertifikat</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1"><span id="stat-certificates" class="font-bold">0</span> kredensial kompetensi & pelatihan resmi.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold text-[#7d2ae8] dark:text-[#00c4cc]">
+                            <span>Buka Menu</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </button>
+
+                    <!-- Menu 8: Organisasi -->
+                    <button onclick="navigateToSection('organization')" class="group text-left bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200/80 dark:border-zinc-800 hover:border-emerald-500 shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white group-hover:text-[#7d2ae8] dark:group-hover:text-[#00c4cc] transition-colors">Organisasi</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Riwayat kepengurusan, peran, & program kerja.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold text-[#7d2ae8] dark:text-[#00c4cc]">
+                            <span>Buka Menu</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </button>
+
+                    <!-- Menu 9: Publikasi -->
+                    <button onclick="navigateToSection('publications')" class="group text-left bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200/80 dark:border-zinc-800 hover:border-[#7d2ae8] shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-violet-50 dark:bg-violet-950/50 text-violet-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <i data-lucide="book-open" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white group-hover:text-[#7d2ae8] dark:group-hover:text-[#00c4cc] transition-colors">Publikasi</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Artikel ilmiah, jurnal, penelitian, & opini tertulis.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold text-[#7d2ae8] dark:text-[#00c4cc]">
+                            <span>Buka Menu</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </button>
+
+                    <!-- Menu 10: Kontak -->
+                    <button onclick="navigateToSection('contact')" class="group text-left bg-white dark:bg-navy-900 p-5 rounded-2xl border border-slate-200/80 dark:border-zinc-800 hover:border-[#00c4cc] shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/50 text-teal-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white group-hover:text-[#7d2ae8] dark:group-hover:text-[#00c4cc] transition-colors">Hubungi Saya</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Formulir pesan langsung, email, & media sosial.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold text-[#7d2ae8] dark:text-[#00c4cc]">
+                            <span>Buka Menu</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- B. ABOUT ME / TENTANG SAYA (TERSEMBUNYI SAAT AWAL, MUNCUL SAAT MENU DIKLIK) -->
+        <section id="about" class="page-section hidden pt-28 pb-20 bg-white dark:bg-navy-900/70 border-y border-slate-200/60 dark:border-zinc-800 min-h-[85vh]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <button onclick="navigateToSection('home')" class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200 hover:bg-purple-100 dark:hover:bg-purple-900/40 text-xs font-semibold transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Kembali ke Beranda</span>
+                </button>
+                <div class="max-w-3xl mb-14 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#7d2ae8] dark:text-[#00c4cc]">Profil Pribadi</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Tentang Saya</h2>
+                    <div class="w-16 h-1.5 canva-gradient rounded-full mt-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <!-- Kartu Biodata Singkat -->
+                    <div class="lg:col-span-4 bg-slate-50 dark:bg-navy-900 p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-navy-800 shadow-sm reveal">
+                        <div class="w-28 h-28 rounded-2xl overflow-hidden mb-6 border-2 border-white dark:border-navy-700 shadow-md">
+                            <img id="about-photo" src="https://placehold.co/400x400/1e293b/ffffff?text=Foto+Diri" alt="Foto Tentang Saya" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400/1e293b/ffffff?text=Foto'">
+                        </div>
+                        <h3 id="about-fullname" class="font-heading text-xl font-bold text-navy-900 dark:text-white">[Nama Lengkap Anda]</h3>
+                        <p id="about-role-sub" class="text-sm text-sky-600 dark:text-sky-400 font-medium mb-6">[Identitas Profesional]</p>
+
+                        <ul class="space-y-4 text-sm border-t border-slate-200 dark:border-navy-800 pt-6">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="calendar" class="w-4 h-4 text-slate-400 mt-0.5 shrink-0"></i>
+                                <div>
+                                    <span class="block text-xs text-slate-400">Tempat, Tanggal Lahir (Opsional)</span>
+                                    <span id="about-birth" class="font-medium text-slate-700 dark:text-slate-200">[Kota, DD Bulan YYYY]</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 mt-0.5 shrink-0"></i>
+                                <div>
+                                    <span class="block text-xs text-slate-400">Domisili</span>
+                                    <span id="about-domicile" class="font-medium text-slate-700 dark:text-slate-200">[Kota, Provinsi, Indonesia]</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="graduation-cap" class="w-4 h-4 text-slate-400 mt-0.5 shrink-0"></i>
+                                <div>
+                                    <span class="block text-xs text-slate-400">Pendidikan Terakhir</span>
+                                    <span id="about-last-edu" class="font-medium text-slate-700 dark:text-slate-200">[Gelar & Institusi Pendidikan]</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="compass" class="w-4 h-4 text-slate-400 mt-0.5 shrink-0"></i>
+                                <div>
+                                    <span class="block text-xs text-slate-400">Minat & Fokus Bidang</span>
+                                    <span id="about-interests" class="font-medium text-slate-700 dark:text-slate-200">[Teknologi Pendidikan, Desain Visual, Pengembangan Web]</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Narasi Latar Belakang, Visi Misi, Prinsip -->
+                    <div class="lg:col-span-8 space-y-6 reveal">
+                        <div class="bg-slate-50 dark:bg-navy-900 p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-navy-800">
+                            <h3 class="font-heading text-lg font-bold text-navy-900 dark:text-white flex items-center gap-2 mb-3">
+                                <i data-lucide="user-check" class="w-5 h-5 text-sky-600"></i>
+                                <span>Latar Belakang & Perjalanan Pengembangan Diri</span>
+                            </h3>
+                            <p id="about-background" class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base whitespace-pre-line">
+                                [Placeholder: Tuliskan narasi mengenai perjalanan akademik, ketertarikan pada bidang yang Anda tekuni saat ini, serta bagaimana Anda terus mengasah keterampilan melalui proyek nyata, organisasi, maupun pembelajaran mandiri.]
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Visi & Misi -->
+                            <div class="bg-slate-50 dark:bg-navy-900 p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-navy-800">
+                                <h3 class="font-heading text-lg font-bold text-navy-900 dark:text-white flex items-center gap-2 mb-3">
+                                    <i data-lucide="target" class="w-5 h-5 text-amber-500"></i>
+                                    <span>Visi & Misi Pribadi</span>
+                                </h3>
+                                <p class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">Visi</p>
+                                <p id="about-vision" class="text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+                                    [Placeholder Visi: Menjadi profesional yang adaptif, inovatif, dan berdaya saing dalam menciptakan solusi kreatif berbasis teknologi.]
+                                </p>
+                                <p class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">Misi</p>
+                                <p id="about-mission" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">
+                                    [Placeholder Misi: 1. Terus belajar dan menguasai perkembangan teknologi terkini. 2. Menghasilkan karya berkualitas tinggi yang solutif. 3. Membangun kolaborasi positif dengan berbagai pihak.]
+                                </p>
+                            </div>
+
+                            <!-- Prinsip & Nilai Kehidupan -->
+                            <div class="bg-slate-50 dark:bg-navy-900 p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-navy-800">
+                                <h3 class="font-heading text-lg font-bold text-navy-900 dark:text-white flex items-center gap-2 mb-3">
+                                    <i data-lucide="heart-handshake" class="w-5 h-5 text-emerald-600"></i>
+                                    <span>Prinsip & Nilai Kehidupan</span>
+                                </h3>
+                                <ul id="about-values-list" class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
+                                        <span><strong>Integritas & Etika:</strong> Menjunjung tinggi kejujuran dan tanggung jawab dalam setiap amanah.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-2 h-2 rounded-full bg-sky-500 mt-1.5 shrink-0"></span>
+                                        <span><strong>Pembelajar Sepanjang Hayat:</strong> Terbuka terhadap umpan balik dan perkembangan ilmu pengetahuan.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+                                        <span><strong>Kolaborasi & Empati:</strong> Mengutamakan kerja sama tim yang harmonis dan berorientasi pada solusi.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- C. SKILLS / KEAHLIAN -->
+        <section id="skills" class="page-section hidden pt-28 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[85vh]">
+            <button onclick="navigateToSection('home')" class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-white dark:bg-navy-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-slate-200 hover:border-[#7d2ae8] text-xs font-semibold transition-colors shadow-sm">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Kembali ke Beranda</span>
+            </button>
+            <div class="max-w-3xl mb-12 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#7d2ae8] dark:text-[#00c4cc]">Kompetensi & Kapabilitas</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Keahlian Profesional</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base">Pemetaan kompetensi berdasarkan kapabilitas praktis, metodologi kerja, dan penguasaan perangkat lunak tanpa menggunakan skor persentase subjektif.</p>
+                <div class="w-16 h-1.5 canva-gradient rounded-full mt-4"></div>
+            </div>
+
+            <!-- Filter Tab Kategori Keahlian -->
+            <div class="flex flex-wrap gap-2 mb-8 reveal" id="skill-tabs">
+                <button data-skill-cat="all" class="skill-tab-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold canva-gradient text-white shadow-sm transition-all">Semua Kategori</button>
+                <button data-skill-cat="Hard Skills" class="skill-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-zinc-800 hover:border-[#7d2ae8] transition-all">Hard Skills</button>
+                <button data-skill-cat="Soft Skills" class="skill-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-zinc-800 hover:border-[#7d2ae8] transition-all">Soft Skills</button>
+                <button data-skill-cat="Technical Skills" class="skill-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-zinc-800 hover:border-[#7d2ae8] transition-all">Technical Skills</button>
+                <button data-skill-cat="Digital Skills" class="skill-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-zinc-800 hover:border-[#7d2ae8] transition-all">Digital Skills</button>
+                <button data-skill-cat="Creative Skills" class="skill-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-zinc-800 hover:border-[#7d2ae8] transition-all">Creative Skills</button>
+            </div>
+
+            <!-- Grid Kartu Keahlian -->
+            <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <!-- Diisi secara dinamis oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- D. EDUCATION / PENDIDIKAN (TIMELINE) -->
+        <section id="education" class="page-section hidden pt-28 pb-20 bg-white dark:bg-navy-900/70 border-y border-slate-200/60 dark:border-zinc-800 min-h-[85vh]">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <button onclick="navigateToSection('home')" class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200 hover:bg-purple-100 dark:hover:bg-purple-900/40 text-xs font-semibold transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Kembali ke Beranda</span>
+                </button>
+                <div class="max-w-3xl mb-14 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#7d2ae8] dark:text-[#00c4cc]">Latar Belakang Akademik</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Riwayat Pendidikan</h2>
+                    <div class="w-16 h-1.5 canva-gradient rounded-full mt-4"></div>
+                </div>
+
+                <!-- Timeline Container -->
+                <div id="education-timeline" class="relative border-l-2 border-purple-200 dark:border-purple-900 ml-3 sm:ml-6 space-y-10 reveal">
+                    <!-- Diisi secara dinamis oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- E. EXPERIENCE / PENGALAMAN -->
+        <section id="experience" class="page-section hidden pt-28 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[85vh]">
+            <button onclick="navigateToSection('home')" class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-white dark:bg-navy-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-slate-200 hover:border-[#7d2ae8] text-xs font-semibold transition-colors shadow-sm">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Kembali ke Beranda</span>
+            </button>
+            <div class="max-w-3xl mb-12 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#7d2ae8] dark:text-[#00c4cc]">Rekam Jejak Profesional</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Pengalaman & Kontribusi</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base">Mencakup pengalaman kerja, pengajaran, PPL, kepanitiaan, narasumber, serta proyek kolaborasi.</p>
+                <div class="w-16 h-1.5 canva-gradient rounded-full mt-4"></div>
+            </div>
+
+            <!-- Filter Kategori Pengalaman -->
+            <div class="flex flex-wrap gap-2 mb-8 reveal" id="exp-tabs">
+                <button data-exp-cat="all" class="exp-tab-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold canva-gradient text-white shadow-sm transition-all">Semua</button>
+                <button data-exp-cat="Pengalaman Kerja" class="exp-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-zinc-800 hover:border-[#7d2ae8] transition-all">Kerja</button>
+                <button data-exp-cat="Pengalaman Mengajar & PPL" class="exp-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-zinc-800 hover:border-[#7d2ae8] transition-all">Mengajar & PPL</button>
+                <button data-exp-cat="Kepanitiaan & Organisasi" class="exp-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-zinc-800 hover:border-[#7d2ae8] transition-all">Kepanitiaan</button>
+                <button data-exp-cat="Pemateri / Narasumber" class="exp-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-zinc-800 hover:border-[#7d2ae8] transition-all">Narasumber</button>
+                <button data-exp-cat="Proyek Kolaborasi" class="exp-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-zinc-800 hover:border-[#7d2ae8] transition-all">Kolaborasi</button>
+            </div>
+
+            <div id="experience-list" class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+                <!-- Diisi secara dinamis oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- F. PROJECTS / KARYA DAN PROYEK -->
+        <section id="projects" class="page-section hidden pt-28 pb-20 bg-white dark:bg-navy-900/70 border-y border-slate-200/60 dark:border-zinc-800 min-h-[85vh]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <button onclick="navigateToSection('home')" class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200 hover:bg-purple-100 dark:hover:bg-purple-900/40 text-xs font-semibold transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Kembali ke Beranda</span>
+                </button>
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+                    <div class="max-w-2xl">
+                        <span class="text-xs font-bold uppercase tracking-widest text-[#7d2ae8] dark:text-[#00c4cc]">Galeri Portofolio</span>
+                        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Karya & Proyek Pilihan</h2>
+                        <div class="w-16 h-1.5 canva-gradient rounded-full mt-4"></div>
+                    </div>
+
+                    <!-- Kolom Pencarian Karya -->
+                    <div class="relative w-full md:w-80">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="project-search" placeholder="Cari judul karya atau teknologi..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-zinc-700 text-sm focus:outline-none focus:ring-2 focus:ring-[#7d2ae8] dark:text-white">
+                    </div>
+                </div>
+
+                <!-- Filter Kategori Proyek -->
+                <div class="flex flex-wrap gap-2 mb-10 reveal" id="project-filters">
+                    <button data-proj-cat="all" class="proj-filter-btn active px-4 py-2 rounded-full text-xs font-semibold canva-gradient text-white shadow-sm transition-all">Semua Karya</button>
+                    <button data-proj-cat="Desain Grafis" class="proj-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-zinc-800 transition-all">Desain Grafis</button>
+                    <button data-proj-cat="Fotografi" class="proj-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-zinc-800 transition-all">Fotografi</button>
+                    <button data-proj-cat="Videografi" class="proj-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-zinc-800 transition-all">Videografi</button>
+                    <button data-proj-cat="Video Editing" class="proj-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-zinc-800 transition-all">Video Editing</button>
+                    <button data-proj-cat="Broadcasting dan Perfilman" class="proj-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-zinc-800 transition-all">Broadcasting & Perfilman</button>
+                    <button data-proj-cat="Media Pembelajaran Digital" class="proj-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-zinc-800 transition-all">Media Pembelajaran Digital</button>
+                    <button data-proj-cat="Website dan Aplikasi" class="proj-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-zinc-800 transition-all">Website & Aplikasi</button>
+                    <button data-proj-cat="Proyek Pendidikan" class="proj-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-zinc-800 transition-all">Proyek Pendidikan</button>
+                    <button data-proj-cat="Karya Kreatif Lainnya" class="proj-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-zinc-800 transition-all">Karya Kreatif Lainnya</button>
+                </div>
+
+                <!-- Grid Galeri Karya -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
+                    <!-- Diisi secara dinamis oleh JavaScript -->
+                </div>
+                <div id="projects-empty" class="hidden text-center py-12 text-slate-500 dark:text-slate-400">
+                    <i data-lucide="folder-search" class="w-12 h-12 mx-auto mb-3 opacity-40"></i>
+                    <p>Tidak ditemukan karya yang sesuai dengan filter atau pencarian Anda.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- G. ACHIEVEMENTS / PRESTASI -->
+        <section id="achievements" class="page-section hidden pt-28 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[85vh]">
+            <button onclick="navigateToSection('home')" class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-white dark:bg-navy-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-slate-200 hover:border-[#7d2ae8] text-xs font-semibold transition-colors shadow-sm">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Kembali ke Beranda</span>
+            </button>
+            <div class="max-w-3xl mb-12 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#7d2ae8] dark:text-[#00c4cc]">Apresiasi & Penghargaan</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Prestasi & Pencapaian</h2>
+                <div class="w-16 h-1.5 canva-gradient rounded-full mt-4"></div>
+            </div>
+
+            <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <!-- Diisi secara dinamis oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- H. CERTIFICATES / SERTIFIKAT -->
+        <section id="certificates" class="page-section hidden pt-28 pb-20 bg-white dark:bg-navy-900/70 border-y border-slate-200/60 dark:border-zinc-800 min-h-[85vh]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <button onclick="navigateToSection('home')" class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200 hover:bg-purple-100 dark:hover:bg-purple-900/40 text-xs font-semibold transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Kembali ke Beranda</span>
+                </button>
+                <div class="max-w-3xl mb-12 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#7d2ae8] dark:text-[#00c4cc]">Kredensial & Pelatihan</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Galeri Sertifikat</h2>
+                    <div class="w-16 h-1.5 canva-gradient rounded-full mt-4"></div>
+                </div>
+
+                <div id="certificates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                    <!-- Diisi secara dinamis oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- I. ORGANIZATION / ORGANISASI -->
+        <section id="organization" class="page-section hidden pt-28 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[85vh]">
+            <button onclick="navigateToSection('home')" class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-white dark:bg-navy-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-slate-200 hover:border-[#7d2ae8] text-xs font-semibold transition-colors shadow-sm">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Kembali ke Beranda</span>
+            </button>
+            <div class="max-w-3xl mb-12 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#7d2ae8] dark:text-[#00c4cc]">Kepemimpinan & Jejaring</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Riwayat Organisasi</h2>
+                <div class="w-16 h-1.5 canva-gradient rounded-full mt-4"></div>
+            </div>
+
+            <div id="organization-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+                <!-- Diisi secara dinamis oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- J. PUBLICATIONS / PUBLIKASI -->
+        <section id="publications" class="page-section hidden pt-28 pb-20 bg-white dark:bg-navy-900/70 border-y border-slate-200/60 dark:border-zinc-800 min-h-[85vh]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <button onclick="navigateToSection('home')" class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200 hover:bg-purple-100 dark:hover:bg-purple-900/40 text-xs font-semibold transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Kembali ke Beranda</span>
+                </button>
+                <div class="max-w-3xl mb-12 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#7d2ae8] dark:text-[#00c4cc]">Literasi & Riset</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Publikasi & Karya Tulis</h2>
+                    <div class="w-16 h-1.5 canva-gradient rounded-full mt-4"></div>
+                </div>
+
+                <div id="publications-list" class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+                    <!-- Diisi secara dinamis oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- K. CONTACT / HUBUNGI SAYA -->
+        <section id="contact" class="page-section hidden pt-28 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[85vh]">
+            <button onclick="navigateToSection('home')" class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-white dark:bg-navy-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-slate-200 hover:border-[#7d2ae8] text-xs font-semibold transition-colors shadow-sm">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Kembali ke Beranda</span>
+            </button>
+            <div class="max-w-3xl mb-12 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#7d2ae8] dark:text-[#00c4cc]">Mari Berkolaborasi</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Hubungi Saya</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base">Tertarik untuk berdiskusi mengenai proyek, peluang kerja sama, atau undangan narasumber? Silakan hubungi melalui saluran berikut.</p>
+                <div class="w-16 h-1.5 canva-gradient rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Info Kontak & Sosial Media -->
+                <div class="lg:col-span-5 space-y-4 reveal">
+                    <a id="contact-email-link" href="mailto:email.anda@domain.com" class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200/80 dark:border-navy-800 hover:border-sky-500 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-sky-50 dark:bg-navy-800 text-sky-600 dark:text-sky-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400">Email Profesional</p>
+                            <p id="contact-email-text" class="text-sm font-semibold text-navy-900 dark:text-white">[email.anda@domain.com]</p>
+                        </div>
+                    </a>
+
+                    <a id="contact-wa-link" href="https://wa.me/6281200000000" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200/80 dark:border-navy-800 hover:border-emerald-500 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-navy-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400">WhatsApp</p>
+                            <p id="contact-wa-text" class="text-sm font-semibold text-navy-900 dark:text-white">[+62 812-0000-0000]</p>
+                        </div>
+                    </a>
+
+                    <div class="grid grid-cols-3 gap-3 pt-2">
+                        <a id="contact-ig-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200/80 dark:border-navy-800 hover:border-pink-500 transition-all text-center group">
+                            <i data-lucide="instagram" class="w-5 h-5 text-pink-600 mb-1.5 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-xs font-semibold">Instagram</span>
+                        </a>
+                        <a id="contact-li-link" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200/80 dark:border-navy-800 hover:border-sky-600 transition-all text-center group">
+                            <i data-lucide="linkedin" class="w-5 h-5 text-sky-600 mb-1.5 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-xs font-semibold">LinkedIn</span>
+                        </a>
+                        <a id="contact-gh-link" href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200/80 dark:border-navy-800 hover:border-slate-500 transition-all text-center group">
+                            <i data-lucide="github" class="w-5 h-5 text-slate-700 dark:text-slate-300 mb-1.5 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-xs font-semibold">GitHub</span>
+                        </a>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-navy-900/80 border border-slate-200/60 dark:border-navy-800 flex items-center gap-3">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-amber-500 shrink-0"></i>
+                        <p id="contact-location-text" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">[Kota Domisili, Provinsi, Indonesia]</p>
+                    </div>
+                </div>
+
+                <!-- Formulir Pesan -->
+                <div class="lg:col-span-7 bg-white dark:bg-navy-900 p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-navy-800 shadow-sm reveal">
+                    <form id="contact-form" class="space-y-5" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="msg-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Nama Lengkap *</label>
+                                <input type="text" id="msg-name" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 dark:text-white">
+                            </div>
+                            <div>
+                                <label for="msg-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Alamat Email *</label>
+                                <input type="email" id="msg-email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 dark:text-white">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="msg-subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Subjek Pesan *</label>
+                            <input type="text" id="msg-subject" required placeholder="Contoh: Penawaran Kolaborasi Proyek / Undangan Narasumber" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 dark:text-white">
+                        </div>
+                        <div>
+                            <label for="msg-body" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Isi Pesan *</label>
+                            <textarea id="msg-body" rows="4" required placeholder="Tuliskan detail pesan Anda di sini..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-zinc-700 text-sm focus:outline-none focus:ring-2 focus:ring-[#7d2ae8] dark:text-white"></textarea>
+                        </div>
+                        <button type="submit" id="msg-submit-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl canva-gradient hover:opacity-95 text-white font-semibold text-sm shadow-md shadow-purple-500/20 transition-all">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Kirim Pesan Sekarang</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER PROFESIONAL -->
+        <footer class="bg-[#18191b] text-slate-400 py-12 border-t border-zinc-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full canva-gradient text-white flex items-center justify-center font-heading font-bold">
+                            <span id="footer-initials">NP</span>
+                        </div>
+                        <div>
+                            <p id="footer-name" class="text-white font-heading font-bold text-base">[Nama Profesional Anda]</p>
+                            <p class="text-xs text-slate-400">E-Portofolio Pribadi & Personal Branding</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-6 text-xs font-medium">
+                        <a href="#home" onclick="navigateToSection('home'); return false;" class="hover:text-white transition-colors">Beranda</a>
+                        <a href="#about" onclick="navigateToSection('about'); return false;" class="hover:text-white transition-colors">Tentang</a>
+                        <a href="#projects" onclick="navigateToSection('projects'); return false;" class="hover:text-white transition-colors">Karya</a>
+                        <a href="#certificates" onclick="navigateToSection('certificates'); return false;" class="hover:text-white transition-colors">Sertifikat</a>
+                        <a href="#contact" onclick="navigateToSection('contact'); return false;" class="hover:text-white transition-colors">Kontak</a>
+                        <button onclick="toggleAdminView(true)" class="text-[#00c4cc] hover:underline transition-colors">Kelola Konten (Admin)</button>
+                    </div>
+                </div>
+                <div class="border-t border-zinc-800 mt-8 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs gap-4">
+                    <p>&copy; <span id="current-year">2026</span> <span id="footer-copy-name">[Nama Profesional Anda]</span>. Hak Cipta Dilindungi.</p>
+                    <p class="text-slate-500">Dirancang dengan estetika Canva Creative Studio.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- TOMBOL KEMBALI KE ATAS -->
+        <button id="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Kembali ke Atas" class="fixed bottom-6 right-6 z-40 p-3 rounded-full canva-gradient text-white shadow-lg opacity-0 invisible translate-y-4 transition-all duration-300 hover:scale-110">
+            <i data-lucide="arrow-up" class="w-5 h-5"></i>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DETAIL KARYA & SERTIFIKAT (LIGHTBOX)                            -->
+    <!-- ===================================================================== -->
+    <div id="detail-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
+        <div class="bg-white dark:bg-navy-900 w-full max-w-3xl max-h-[90vh] rounded-3xl overflow-hidden shadow-2xl border border-slate-200 dark:border-navy-700 flex flex-col animate-fadeIn">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-navy-800">
+                <span id="modal-category-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 dark:bg-navy-800 text-sky-700 dark:text-sky-400">Kategori</span>
+                <button onclick="closeDetailModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-navy-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="overflow-y-auto p-6 space-y-6">
+                <div class="rounded-2xl overflow-hidden bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-800">
+                    <img id="modal-image" src="" alt="Preview Detail" class="w-full max-h-[420px] object-contain mx-auto">
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <h3 id="modal-title" class="font-heading text-2xl font-bold text-navy-900 dark:text-white">Judul Karya</h3>
+                        <span id="modal-year" class="text-sm font-semibold text-amber-600 dark:text-amber-400">2025</span>
+                    </div>
+                    <p id="modal-subtitle" class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-4">Peran / Penyelenggara</p>
+                    <p id="modal-desc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">Deskripsi lengkap...</p>
+                </div>
+                <div id="modal-tech-wrapper" class="pt-2">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Teknologi / Perangkat Lunak</p>
+                    <div id="modal-tech-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+            <div class="px-6 py-4 bg-slate-50 dark:bg-navy-950 border-t border-slate-200 dark:border-navy-800 flex items-center justify-end gap-3">
+                <a id="modal-external-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-900 dark:bg-sky-600 text-white text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity">
+                    <span>Buka Tautan / Demo</span>
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+                <button onclick="closeDetailModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-navy-800 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-semibold">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TEMPLATE TERSEMBUNYI UNTUK CETAK CV PDF                              -->
+    <!-- ===================================================================== -->
+    <div class="hidden">
+        <div id="cv-print-template" class="p-8 bg-white text-slate-900 font-sans max-w-[800px]">
+            <div class="border-b-2 border-navy-900 pb-4 mb-6">
+                <h1 id="cv-name" class="text-2xl font-bold text-navy-900 uppercase tracking-wide">[NAMA LENGKAP ANDA]</h1>
+                <p id="cv-prof" class="text-sm font-semibold text-sky-700 mt-1">[Identitas Profesional]</p>
+                <p id="cv-contact" class="text-xs text-slate-600 mt-2">Email: [email@domain.com] | Domisili: [Kota, Indonesia]</p>
+            </div>
+            <div class="mb-5">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-300 pb-1 mb-2">Ringkasan Profil</h2>
+                <p id="cv-bio" class="text-xs text-slate-700 leading-relaxed"></p>
+            </div>
+            <div class="mb-5">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-300 pb-1 mb-2">Riwayat Pendidikan</h2>
+                <div id="cv-edu-list" class="space-y-2 text-xs"></div>
+            </div>
+            <div class="mb-5">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-300 pb-1 mb-2">Pengalaman & Organisasi</h2>
+                <div id="cv-exp-list" class="space-y-2 text-xs"></div>
+            </div>
+            <div>
+                <h2 class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-300 pb-1 mb-2">Keahlian Utama</h2>
+                <p id="cv-skills-text" class="text-xs text-slate-700"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN ADMINISTRATOR (CMS & FIREBASE MANAGEMENT)                      -->
+    <!-- ===================================================================== -->
+    <div id="admin-view" class="hidden min-h-screen bg-slate-100 dark:bg-navy-950">
+        <!-- Header Admin -->
+        <header class="bg-navy-900 text-white px-4 sm:px-8 py-4 flex items-center justify-between shadow-md sticky top-0 z-50">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-amber-500 text-navy-950 flex items-center justify-center font-bold">
+                    <i data-lucide="shield" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-heading font-bold text-base sm:text-lg">Dashboard Administrator</h1>
+                    <p class="text-[11px] text-slate-400" id="firebase-status-badge">Mode: Penyimpanan Cloud & Sesi Lokal</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="toggleAdminView(false)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                    <span>Lihat Website</span>
+                </button>
+                <button id="admin-logout-btn" onclick="adminLogout()" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold transition-colors">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>Keluar</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Form Login Admin -->
+        <div id="admin-login-box" class="max-w-md mx-auto mt-16 px-4">
+            <div class="bg-white dark:bg-navy-900 p-8 rounded-3xl shadow-xl border border-slate-200 dark:border-navy-800">
+                <div class="w-12 h-12 rounded-2xl bg-navy-900 dark:bg-sky-600 text-white flex items-center justify-center mb-5">
+                    <i data-lucide="lock" class="w-6 h-6"></i>
+                </div>
+                <h2 class="font-heading text-2xl font-bold text-navy-900 dark:text-white">Autentikasi Admin</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-6">Masuk menggunakan akun Administrator Firebase Anda atau gunakan akses demo untuk menguji pengelolaan konten.</p>
+                
+                <form id="admin-login-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Email Administrator</label>
+                        <input type="email" id="admin-email" required placeholder="admin@portofolio.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-sm dark:text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Kata Sandi</label>
+                        <input type="password" id="admin-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-sm dark:text-white">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 dark:bg-sky-600 text-white font-semibold text-sm transition-all">
+                        Masuk ke Dashboard
+                    </button>
+                </form>
+
+                <div class="mt-6 pt-5 border-t border-slate-200 dark:border-navy-800 text-center">
+                    <p class="text-xs text-slate-400 mb-3">Ingin langsung mencoba pengelolaan konten secara langsung?</p>
+                    <button onclick="enterDemoAdmin()" class="w-full py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800 text-xs font-semibold hover:bg-amber-100 transition-colors">
+                        Masuk Mode Pengelola Langsung
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Konten Dashboard Admin (Setelah Login) -->
+        <div id="admin-dashboard-content" class="hidden max-w-7xl mx-auto px-4 sm:px-8 py-8">
+            <!-- Navigasi Tab Admin -->
+            <div class="flex flex-wrap gap-2 mb-8 bg-white dark:bg-navy-900 p-2 rounded-2xl border border-slate-200 dark:border-navy-800 shadow-sm">
+                <button onclick="switchAdminTab('profile')" class="admin-tab-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-white dark:bg-sky-600">Profil & Kontak</button>
+                <button onclick="switchAdminTab('projects')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Kelola Karya</button>
+                <button onclick="switchAdminTab('skills')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Keahlian</button>
+                <button onclick="switchAdminTab('experience')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Pengalaman</button>
+                <button onclick="switchAdminTab('education')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Pendidikan</button>
+                <button onclick="switchAdminTab('achievements')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Prestasi & Sertifikat</button>
+                <button onclick="switchAdminTab('messages')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Pesan Masuk (<span id="admin-msg-count">0</span>)</button>
+            </div>
+
+            <!-- TAB 1: EDIT PROFIL & KONTAK -->
+            <div id="admin-panel-profile" class="admin-panel bg-white dark:bg-navy-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-navy-800">
+                <h3 class="font-heading text-xl font-bold mb-6">Pengaturan Identitas & Personal Branding</h3>
+                <form id="form-edit-profile" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Nama Lengkap</label>
+                        <input type="text" id="edit-name" class="w-full px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Profesi / Identitas Utama</label>
+                        <input type="text" id="edit-profession" class="w-full px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-semibold mb-1">URL Foto Profil (atau unggah gambar dari perangkat)</label>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="url" id="edit-photo" placeholder="https://..." class="flex-1 px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                            <input type="file" id="upload-profile-file" accept="image/*" class="text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100">
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-semibold mb-1">Deskripsi Singkat (Hero)</label>
+                        <textarea id="edit-bio" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm"></textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-semibold mb-1">Motto Hidup / Personal Branding</label>
+                        <input type="text" id="edit-motto" class="w-full px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Domisili</label>
+                        <input type="text" id="edit-domicile" class="w-full px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Email Kontak</label>
+                        <input type="email" id="edit-email" class="w-full px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Nomor WhatsApp (Format: 62812...)</label>
+                        <input type="text" id="edit-wa" class="w-full px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Minat & Bidang Ditekuni</label>
+                        <input type="text" id="edit-interests" class="w-full px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-semibold mb-1">Latar Belakang Diri (Tentang Saya)</label>
+                        <textarea id="edit-background" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm"></textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-navy-900 dark:bg-sky-600 text-white text-sm font-semibold hover:opacity-90">Simpan Perubahan Profil</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- TAB 2: KELOLA KARYA & PROYEK -->
+            <div id="admin-panel-projects" class="admin-panel hidden space-y-6">
+                <div class="bg-white dark:bg-navy-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-navy-800">
+                    <h3 class="font-heading text-xl font-bold mb-4">Tambah Karya / Proyek Baru</h3>
+                    <form id="form-add-project" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" id="proj-title" required placeholder="Nama Karya / Proyek" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                        <select id="proj-category" required class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                            <option value="Desain Grafis">Desain Grafis</option>
+                            <option value="Fotografi">Fotografi</option>
+                            <option value="Videografi">Videografi</option>
+                            <option value="Video Editing">Video Editing</option>
+                            <option value="Broadcasting dan Perfilman">Broadcasting dan Perfilman</option>
+                            <option value="Media Pembelajaran Digital">Media Pembelajaran Digital</option>
+                            <option value="Website dan Aplikasi">Website dan Aplikasi</option>
+                            <option value="Proyek Pendidikan">Proyek Pendidikan</option>
+                            <option value="Karya Kreatif Lainnya">Karya Kreatif Lainnya</option>
+                        </select>
+                        <input type="text" id="proj-year" required placeholder="Tahun Pembuatan (Misal: 2025)" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                        <input type="text" id="proj-role" required placeholder="Peran Anda (Misal: UI/UX Designer & Developer)" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                        <input type="text" id="proj-tech" required placeholder="Software / Teknologi (pisahkan dengan koma)" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                        <input type="url" id="proj-link" placeholder="Tautan Demo / Hasil Karya (Opsional)" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                        <div class="md:col-span-2 flex flex-col sm:flex-row gap-3">
+                            <input type="url" id="proj-image" placeholder="URL Gambar Thumbnail Karya (atau pilih file)" class="flex-1 px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                            <input type="file" id="proj-file" accept="image/*" class="text-xs file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-sky-50 file:text-sky-700">
+                        </div>
+                        <textarea id="proj-desc" required rows="2" placeholder="Deskripsi lengkap mengenai proyek..." class="md:col-span-2 px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm"></textarea>
+                        <button type="submit" class="md:col-span-2 w-fit px-6 py-2.5 rounded-xl bg-navy-900 dark:bg-sky-600 text-white text-sm font-semibold">+ Tambahkan Karya</button>
+                    </form>
+                </div>
+
+                <div class="bg-white dark:bg-navy-900 p-6 rounded-3xl border border-slate-200 dark:border-navy-800">
+                    <h4 class="font-bold mb-4">Daftar Karya Tersimpan</h4>
+                    <div id="admin-projects-list" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- TAB 3: KELOLA KEAHLIAN -->
+            <div id="admin-panel-skills" class="admin-panel hidden space-y-6">
+                <div class="bg-white dark:bg-navy-900 p-6 rounded-3xl border border-slate-200 dark:border-navy-800">
+                    <h3 class="font-heading text-xl font-bold mb-4">Tambah Keahlian Baru</h3>
+                    <form id="form-add-skill" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input type="text" id="skill-name" required placeholder="Nama Keahlian" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                        <select id="skill-cat" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                            <option value="Hard Skills">Hard Skills</option>
+                            <option value="Soft Skills">Soft Skills</option>
+                            <option value="Technical Skills">Technical Skills</option>
+                            <option value="Digital Skills">Digital Skills</option>
+                            <option value="Creative Skills">Creative Skills</option>
+                        </select>
+                        <input type="text" id="skill-desc" required placeholder="Deskripsi singkat kapabilitas" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                        <button type="submit" class="w-fit px-6 py-2.5 rounded-xl bg-navy-900 dark:bg-sky-600 text-white text-sm font-semibold">+ Tambah Keahlian</button>
+                    </form>
+                </div>
+                <div class="bg-white dark:bg-navy-900 p-6 rounded-3xl border border-slate-200 dark:border-navy-800">
+                    <div id="admin-skills-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                </div>
+            </div>
+
+            <!-- TAB 4: KELOLA PENGALAMAN -->
+            <div id="admin-panel-experience" class="admin-panel hidden space-y-6">
+                <div class="bg-white dark:bg-navy-900 p-6 rounded-3xl border border-slate-200 dark:border-navy-800">
+                    <h3 class="font-heading text-xl font-bold mb-4">Tambah Pengalaman</h3>
+                    <form id="form-add-exp" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" id="exp-title" required placeholder="Nama Kegiatan / Institusi" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                        <input type="text" id="exp-role" required placeholder="Jabatan / Peran" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                        <select id="exp-cat" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                            <option value="Pengalaman Kerja">Pengalaman Kerja</option>
+                            <option value="Pengalaman Mengajar & PPL">Pengalaman Mengajar & PPL</option>
+                            <option value="Kepanitiaan & Organisasi">Kepanitiaan & Organisasi</option>
+                            <option value="Pemateri / Narasumber">Pemateri / Narasumber</option>
+                            <option value="Proyek Kolaborasi">Proyek Kolaborasi</option>
+                        </select>
+                        <input type="text" id="exp-period" required placeholder="Periode (Misal: Jan 2024 - Des 2025)" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                        <textarea id="exp-desc" required rows="2" placeholder="Deskripsi tanggung jawab..." class="md:col-span-2 px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm"></textarea>
+                        <button type="submit" class="w-fit px-6 py-2.5 rounded-xl bg-navy-900 dark:bg-sky-600 text-white text-sm font-semibold">+ Tambah Pengalaman</button>
+                    </form>
+                </div>
+                <div class="bg-white dark:bg-navy-900 p-6 rounded-3xl border border-slate-200 dark:border-navy-800">
+                    <div id="admin-exp-list" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- TAB 5: KELOLA PENDIDIKAN -->
+            <div id="admin-panel-education" class="admin-panel hidden space-y-6">
+                <div class="bg-white dark:bg-navy-900 p-6 rounded-3xl border border-slate-200 dark:border-navy-800">
+                    <h3 class="font-heading text-xl font-bold mb-4">Tambah Riwayat Pendidikan</h3>
+                    <form id="form-add-edu" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" id="edu-inst" required placeholder="Nama Institusi / Universitas" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                        <input type="text" id="edu-degree" required placeholder="Jenjang & Program Studi" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                        <input type="text" id="edu-years" required placeholder="Tahun Masuk - Lulus (Misal: 2020 - 2024)" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                        <input type="text" id="edu-note" placeholder="Pencapaian / Keterangan Singkat" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                        <button type="submit" class="w-fit px-6 py-2.5 rounded-xl bg-navy-900 dark:bg-sky-600 text-white text-sm font-semibold">+ Tambah Pendidikan</button>
+                    </form>
+                </div>
+                <div class="bg-white dark:bg-navy-900 p-6 rounded-3xl border border-slate-200 dark:border-navy-800">
+                    <div id="admin-edu-list" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- TAB 6: PRESTASI & SERTIFIKAT -->
+            <div id="admin-panel-achievements" class="admin-panel hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Form Tambah Prestasi -->
+                    <div class="bg-white dark:bg-navy-900 p-6 rounded-3xl border border-slate-200 dark:border-navy-800">
+                        <h3 class="font-heading text-lg font-bold mb-4">Tambah Prestasi</h3>
+                        <form id="form-add-ach" class="space-y-3">
+                            <input type="text" id="ach-title" required placeholder="Nama Prestasi / Penghargaan" class="w-full px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                            <div class="grid grid-cols-2 gap-3">
+                                <select id="ach-level" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                                    <option value="Tingkat Sekolah / Kampus">Sekolah / Kampus</option>
+                                    <option value="Tingkat Daerah / Provinsi">Daerah / Provinsi</option>
+                                    <option value="Tingkat Nasional">Nasional</option>
+                                    <option value="Tingkat Internasional">Internasional</option>
+                                </select>
+                                <input type="text" id="ach-year" required placeholder="Tahun" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                            </div>
+                            <input type="text" id="ach-org" required placeholder="Penyelenggara" class="w-full px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                            <textarea id="ach-desc" rows="2" placeholder="Deskripsi singkat..." class="w-full px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm"></textarea>
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 dark:bg-sky-600 text-white text-xs font-semibold">+ Simpan Prestasi</button>
+                        </form>
+                        <div id="admin-ach-list" class="mt-4 space-y-2 border-t pt-4 dark:border-navy-800"></div>
+                    </div>
+
+                    <!-- Form Tambah Sertifikat -->
+                    <div class="bg-white dark:bg-navy-900 p-6 rounded-3xl border border-slate-200 dark:border-navy-800">
+                        <h3 class="font-heading text-lg font-bold mb-4">Tambah Sertifikat</h3>
+                        <form id="form-add-cert" class="space-y-3">
+                            <input type="text" id="cert-title" required placeholder="Nama Sertifikat / Kompetensi" class="w-full px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                            <div class="grid grid-cols-2 gap-3">
+                                <input type="text" id="cert-issuer" required placeholder="Lembaga Penerbit" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                                <input type="text" id="cert-date" required placeholder="Tahun / Bulan Terbit" class="px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                            </div>
+                            <input type="url" id="cert-image" placeholder="URL Gambar Sertifikat (opsional)" class="w-full px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                            <input type="text" id="cert-desc" required placeholder="Keterangan kompetensi yang dicapai" class="w-full px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 dark:bg-sky-600 text-white text-xs font-semibold">+ Simpan Sertifikat</button>
+                        </form>
+                        <div id="admin-cert-list" class="mt-4 space-y-2 border-t pt-4 dark:border-navy-800"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 7: PESAN MASUK -->
+            <div id="admin-panel-messages" class="admin-panel hidden bg-white dark:bg-navy-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-navy-800">
+                <h3 class="font-heading text-xl font-bold mb-6">Kotak Masuk Pengunjung</h3>
+                <div id="admin-messages-list" class="space-y-4">
+                    <p class="text-sm text-slate-500">Belum ada pesan masuk.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIKA APLIKASI, DATA PLACEHOLDER BERSIH & INTEGRASI FIREBASE         -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        // Import Firebase SDK (Modular v11)
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, addDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ---------------------------------------------------------------------
+        // 1. STATE DATA AWAL (MENGGUNAKAN PLACEHOLDER PROFESIONAL YANG JELAS)
+        // ---------------------------------------------------------------------
+        const defaultPortfolioData = {
+            profile: {
+                name: "[Nama Lengkap Anda]",
+                initials: "NP",
+                badge: "Tersedia untuk Kolaborasi & Proyek Profesional",
+                profession: "[Profesi Utama Anda, misal: Pendidik & Desainer Media Digital]",
+                bio: "[Placeholder Bio: Deskripsi singkat mengenai identitas profesional Anda, fokus keahlian, serta komitmen dalam menghadirkan karya inovatif yang memberikan nilai tambah bagi masyarakat dan dunia pendidikan.]",
+                motto: "[Placeholder Motto: Berkarya dengan integritas, bertumbuh melalui pembelajaran berkelanjutan, dan berdampak lewat inovasi.]",
+                status: "[Terverifikasi / Aktif]",
+                photo: "https://placehold.co/600x600/0f172a/ffffff?text=Foto+Profil+Anda",
+                birth: "[Tempat, DD Bulan YYYY]",
+                domicile: "[Kota Domisili, Provinsi, Indonesia]",
+                lastEdu: "[Jenjang & Program Studi Terakhir Anda]",
+                interests: "[Desain Visual, Media Pembelajaran, Pengembangan Web]",
+                background: "[Placeholder Latar Belakang: Tuliskan ringkasan perjalanan akademik dan pengembangan diri Anda. Jelaskan bagaimana ketertarikan Anda pada bidang yang ditekuni berkembang melalui berbagai pengalaman praktis, proyek kolaboratif, maupun pelatihan profesional.]",
+                vision: "[Placeholder Visi: Menjadi praktisi profesional yang adaptif, kreatif, dan berintegritas dalam mengintegrasikan teknologi dan edukasi.]",
+                mission: "[Placeholder Misi:\n1. Mengembangkan karya dan solusi digital yang relevan dengan kebutuhan zaman.\n2. Terus mengasah kompetensi teknis maupun kepemimpinan.\n3. Membangun jejaring kolaborasi yang produktif dan berkelanjutan.]",
+                email: "email.anda@domain.com",
+                whatsapp: "6281200000000",
+                whatsappDisplay: "+62 812-0000-0000",
+                instagram: "https://instagram.com",
+                linkedin: "https://linkedin.com",
+                github: "https://github.com"
+            },
+            skills: [
+                { id: "sk-1", name: "[Contoh: Desain Identitas Visual & Tata Letak]", category: "Creative Skills", desc: "Perancangan materi komunikasi visual, publikasi digital, dan identitas merek yang konsisten." },
+                { id: "sk-2", name: "[Contoh: Pengembangan Web Responsif]", category: "Technical Skills", desc: "Membangun antarmuka website modern menggunakan HTML5, CSS3, Tailwind CSS, dan JavaScript." },
+                { id: "sk-3", name: "[Contoh: Produksi Media Pembelajaran Digital]", category: "Digital Skills", desc: "Pengembangan modul interaktif, video edukasi, dan bahan ajar berbasis teknologi." },
+                { id: "sk-4", name: "[Contoh: Komunikasi Publik & Presentasi]", category: "Soft Skills", desc: "Penyampaian materi secara terstruktur sebagai fasilitator, pemateri, maupun moderator." },
+                { id: "sk-5", name: "[Contoh: Manajemen Proyek & Perencanaan]", category: "Hard Skills", desc: "Pengelolaan alur kerja produksi kreatif mulai dari tahap konsep hingga evaluasi hasil." }
+            ],
+            education: [
+                {
+                    id: "edu-1",
+                    institution: "[Nama Perguruan Tinggi / Universitas Anda]",
+                    degree: "[Jenjang S1 / D4 - Nama Program Studi]",
+                    years: "[Tahun Masuk - Tahun Lulus]",
+                    achievement: "[Placeholder Pencapaian: Tuliskan fokus skripsi/tugas akhir, IPK (opsional), atau keterlibatan akademik selama masa studi.]"
+                },
+                {
+                    id: "edu-2",
+                    institution: "[Nama Sekolah Menengah Atas / Kejuruan Anda]",
+                    degree: "[Jurusan / Peminatan]",
+                    years: "[Tahun Masuk - Tahun Lulus]",
+                    achievement: "[Placeholder Pencapaian: Tuliskan aktivitas ekstrakurikuler atau pencapaian akademik selama menempuh pendidikan menengah.]"
+                }
+            ],
+            experience: [
+                {
+                    id: "exp-1",
+                    title: "[Nama Instansi / Lembaga / Perusahaan]",
+                    role: "[Jabatan / Posisi Anda]",
+                    category: "Pengalaman Kerja",
+                    period: "[Bulan Tahun - Bulan Tahun]",
+                    desc: "[Placeholder Tanggung Jawab: Jelaskan peran utama, tugas harian, serta kontribusi nyata yang Anda berikan selama menjabat.]"
+                },
+                {
+                    id: "exp-2",
+                    title: "[Nama Sekolah / Institusi Pendidikan Mitra]",
+                    role: "[Praktikan Pengalaman Lapangan (PPL) / Pengajar]",
+                    category: "Pengalaman Mengajar & PPL",
+                    period: "[Bulan Tahun - Bulan Tahun]",
+                    desc: "[Placeholder Tanggung Jawab: Penyusunan perangkat pembelajaran, pelaksanaan kegiatan belajar mengajar di kelas, serta pengembangan media ajar.]"
+                },
+                {
+                    id: "exp-3",
+                    title: "[Nama Seminar / Workshop / Pelatihan]",
+                    role: "[Pemateri / Narasumber]",
+                    category: "Pemateri / Narasumber",
+                    period: "[Bulan Tahun]",
+                    desc: "[Placeholder Materi: Menyampaikan sesi materi mengenai pemanfaatan media digital dan strategi pengembangan kreativitas kepada peserta.]"
+                },
+                {
+                    id: "exp-4",
+                    title: "[Nama Kegiatan / Proyek Tim]",
+                    role: "[Koordinator Divisi / Anggota Tim]",
+                    category: "Proyek Kolaborasi",
+                    period: "[Bulan Tahun]",
+                    desc: "[Placeholder Kontribusi: Berkolaborasi lintas divisi dalam merancang konsep acara, dokumentasi visual, dan publikasi kegiatan.]"
+                }
+            ],
+            projects: [
+                {
+                    id: "prj-1",
+                    title: "[Contoh Karya: Website Portal Edukasi Interaktif]",
+                    category: "Website dan Aplikasi",
+                    year: "2025",
+                    role: "[Peran: Perancang UI/UX & Pengembang Frontend]",
+                    tech: ["HTML5", "Tailwind CSS", "JavaScript", "Firebase"],
+                    image: "https://placehold.co/800x500/0f172a/38bdf8?text=Preview+Karya+Website",
+                    link: "#",
+                    desc: "[Placeholder Deskripsi Karya: Aplikasi berbasis web yang dirancang untuk mempermudah akses materi pembelajaran terstruktur dengan antarmuka bersih dan responsif di berbagai perangkat.]"
+                },
+                {
+                    id: "prj-2",
+                    title: "[Contoh Karya: Kampanye Identitas Visual & Poster]",
+                    category: "Desain Grafis",
+                    year: "2025",
+                    role: "[Peran: Desainer Grafis Utama]",
+                    tech: ["Adobe Illustrator", "Photoshop", "Figma"],
+                    image: "https://placehold.co/800x500/1e293b/fbbf24?text=Preview+Desain+Grafis",
+                    link: "#",
+                    desc: "[Placeholder Deskripsi Karya: Perancangan rangkaian materi visual untuk kebutuhan publikasi acara resmi, meliputi poster utama, spanduk, dan konten media sosial.]"
+                },
+                {
+                    id: "prj-3",
+                    title: "[Contoh Karya: Modul Pembelajaran Multimedia]",
+                    category: "Media Pembelajaran Digital",
+                    year: "2024",
+                    role: "[Peran: Pengembang Media Pembelajaran]",
+                    tech: ["Canva", "Articulate / Web", "Premiere Pro"],
+                    image: "https://placehold.co/800x500/0f172a/34d399?text=Media+Pembelajaran+Digital",
+                    link: "#",
+                    desc: "[Placeholder Deskripsi Karya: Pengembangan bahan ajar interaktif yang memadukan teks, infografis, dan evaluasi mandiri untuk meningkatkan pemahaman peserta didik.]"
+                },
+                {
+                    id: "prj-4",
+                    title: "[Contoh Karya: Film Pendek & Dokumenter Kegiatan]",
+                    category: "Broadcasting dan Perfilman",
+                    year: "2024",
+                    role: "[Peran: Sutradara & Editor Video]",
+                    tech: ["Adobe Premiere Pro", "DaVinci Resolve"],
+                    image: "https://placehold.co/800x500/1e293b/f472b6?text=Produksi+Video+%26+Film",
+                    link: "#",
+                    desc: "[Placeholder Deskripsi Karya: Produksi video profil dan dokumenter naratif mulai dari penyusunan naskah, pengambilan gambar, hingga proses penyuntingan warna dan audio.]"
+                }
+            ],
+            achievements: [
+                {
+                    id: "ach-1",
+                    title: "[Placeholder Nama Prestasi / Penghargaan Pertama]",
+                    level: "Tingkat Nasional",
+                    organizer: "[Nama Institusi Penyelenggara]",
+                    year: "2025",
+                    desc: "[Deskripsi singkat mengenai kategori perlombaan, karya yang diajukan, dan pencapaian yang diraih.]"
+                },
+                {
+                    id: "ach-2",
+                    title: "[Placeholder Nama Prestasi / Penghargaan Kedua]",
+                    level: "Tingkat Daerah / Provinsi",
+                    organizer: "[Nama Institusi Penyelenggara]",
+                    year: "2024",
+                    desc: "[Deskripsi singkat mengenai kontribusi dan hasil evaluasi dewan juri pada ajang tersebut.]"
+                }
+            ],
+            certificates: [
+                {
+                    id: "cert-1",
+                    title: "[Placeholder Sertifikat Kompetensi / Pelatihan 1]",
+                    issuer: "[Nama Lembaga Sertifikasi / Penyelenggara]",
+                    date: "2025",
+                    image: "https://placehold.co/800x600/0f172a/ffffff?text=Scan+Sertifikat+Kompetensi+1",
+                    desc: "[Keterangan kompetensi yang dikuasai setelah menyelesaikan program pelatihan dan uji kompetensi.]"
+                },
+                {
+                    id: "cert-2",
+                    title: "[bla bla bla]",
+                    issuer: "[Nama Lembaga Penyelenggara]",
+                    date: "2024",
+                    image: "https://placehold.co/800x600/1e293b/fbbf24?text=Scan+Sertifikat+Pelatihan+2",
+                    desc: "[Keterangan materi pelatihan, jam pelajaran, serta proyek akhir yang diselesaikan.]"
+                }
+            ],
+            organizations: [
+                {
+                    id: "org-1",
+                    name: "[Nama Organisasi Kemahasiswaan / Profesi]",
+                    role: "[Jabatan Kepengurusan, misal: Kepala Divisi Media & Informasi]",
+                    period: "[Periode Kepengurusan, misal: 2023 - 2024]",
+                    duties: "[Tugas utama mengelola komunikasi publik organisasi dan mengoordinasikan tim kreatif.]",
+                    contribution: "[Program kerja unggulan: Membangun sistem publikasi terpadu dan menyelenggarakan pelatihan desain bagi anggota.]"
+                },
+                {
+                    id: "org-2",
+                    name: "[Nama Komunitas / Himpunan]",
+                    role: "[Jabatan Kepengurusan]",
+                    period: "[Periode Kepengurusan]",
+                    duties: "[Berperan aktif dalam perencanaan kegiatan pengembangan minat dan bakat anggota.]",
+                    contribution: "[Berhasil menyelenggarakan kegiatan kolaborasi lintas komunitas dengan partisipasi aktif peserta.]"
+                }
+            ],
+            publications: [
+                {
+                    id: "pub-1",
+                    title: "[Placeholder Judul Artikel Ilmiah / Jurnal / Opini Pertama]",
+                    type: "Artikel Ilmiah / Jurnal",
+                    publisher: "[Nama Jurnal / Media Publikasi]",
+                    year: "2025",
+                    abstract: "[Ringkasan singkat mengenai topik penelitian atau gagasan utama yang dibahas dalam tulisan ini.]",
+                    link: "#"
+                },
+                {
+                    id: "pub-2",
+                    title: "[Placeholder Judul Tulisan / Esai / Karya Tulis Kedua]",
+                    type: "Tulisan & Opini",
+                    publisher: "[Nama Media / Platform Publikasi]",
+                    year: "2024",
+                    abstract: "[Ringkasan singkat mengenai analisis dan sudut pandang yang diangkat dalam artikel publikasi.]",
+                    link: "#"
+                }
+            ],
+            messages: []
+        };
+
+        // State Aktif Aplikasi
+        let state = JSON.parse(JSON.stringify(defaultPortfolioData));
+        let activeSkillCat = "all";
+        let activeExpCat = "all";
+        let activeProjCat = "all";
+        let searchQuery = "";
+
+        // Variabel Firebase
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isFirebaseReady = false;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-portfolio-app';
+
+        // ---------------------------------------------------------------------
+        // 2. INISIALISASI FIREBASE (JIKA KONFIGURASI TERSEDIA)
+        // ---------------------------------------------------------------------
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    // Autentikasi awal wajib sebelum akses Firestore
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    onAuthStateChanged(auth, (user) => {
+                        currentUser = user;
+                        if (user) {
+                            isFirebaseReady = true;
+                            document.getElementById('firebase-status-badge').textContent = "Terhubung ke Cloud Database";
+                            subscribeRealtimeData();
+                        }
+                    });
+                } else {
+                    document.getElementById('firebase-status-badge').textContent = "Mode Sesi Lokal (Siap Konfigurasi Firebase)";
+                }
+            } catch (err) {
+                console.warn("Firebase berjalan dalam mode fallback lokal:", err.message);
+            }
+        }
+
+        // Sinkronisasi Real-time dari Firestore (Strict Path Rule 1)
+        function subscribeRealtimeData() {
+            if (!db || !currentUser) return;
+
+            // 1. Dokumen Profil Utama
+            const profileDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_meta', 'main_profile');
+            onSnapshot(profileDocRef, (snap) => {
+                if (snap.exists()) {
+                    state.profile = { ...state.profile, ...snap.data() };
+                    renderAll();
+                }
+            }, (err) => console.error("Snapshot profile error:", err));
+
+            // 2. Koleksi Dinamis (Karya, Keahlian, Pengalaman, Pendidikan, Prestasi, Sertifikat, Pesan)
+            const collections = ['projects', 'skills', 'experience', 'education', 'achievements', 'certificates', 'messages'];
+            collections.forEach(colName => {
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', `portfolio_${colName}`);
+                onSnapshot(colRef, (snapshot) => {
+                    if (!snapshot.empty) {
+                        state[colName] = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                        renderAll();
+                    }
+                }, (err) => console.error(`Snapshot ${colName} error:`, err));
+            });
+        }
+
+        // Simpan Data ke Cloud (Jika tersedia) & Perbarui UI
+        async function syncProfileToCloud(newProfile) {
+            state.profile = newProfile;
+            renderAll();
+            if (isFirebaseReady && db && currentUser) {
+                try {
+                    const profileDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_meta', 'main_profile');
+                    await setDoc(profileDocRef, newProfile, { merge: true });
+                } catch (e) {
+                    console.error("Gagal menyimpan profil ke cloud:", e);
+                }
+            }
+        }
+
+        async function addItemToCloud(colName, itemObj) {
+            const tempId = 'item-' + Date.now();
+            const newItem = { id: tempId, ...itemObj };
+            state[colName].unshift(newItem);
+            renderAll();
+
+            if (isFirebaseReady && db && currentUser) {
+                try {
+                    const colRef = collection(db, 'artifacts', appId, 'public', 'data', `portfolio_${colName}`);
+                    await addDoc(colRef, itemObj);
+                } catch (e) {
+                    console.error(`Gagal menambah ${colName}:`, e);
+                }
+            }
+        }
+
+        async function deleteItemFromCloud(colName, itemId) {
+            state[colName] = state[colName].filter(item => item.id !== itemId);
+            renderAll();
+
+            if (isFirebaseReady && db && currentUser) {
+                try {
+                    const itemDoc = doc(db, 'artifacts', appId, 'public', 'data', `portfolio_${colName}`, itemId);
+                    await deleteDoc(itemDoc);
+                } catch (e) {
+                    console.error(`Gagal menghapus ${colName}:`, e);
+                }
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. FUNGSI RENDER KOMPONEN UI
+        // ---------------------------------------------------------------------
+        function renderAll() {
+            renderProfile();
+            renderStats();
+            renderSkills();
+            renderEducation();
+            renderExperience();
+            renderProjects();
+            renderAchievements();
+            renderCertificates();
+            renderOrganizations();
+            renderPublications();
+            renderAdminLists();
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        function renderProfile() {
+            const p = state.profile;
+            document.getElementById('nav-initials').textContent = p.initials || "NP";
+            document.getElementById('footer-initials').textContent = p.initials || "NP";
+            document.getElementById('nav-brand-name').textContent = p.name;
+            document.getElementById('footer-name').textContent = p.name;
+            document.getElementById('footer-copy-name').textContent = p.name;
+
+            document.getElementById('hero-badge').textContent = p.badge;
+            document.getElementById('hero-name').textContent = p.name;
+            document.getElementById('hero-profession').textContent = p.profession;
+            document.getElementById('hero-bio').textContent = p.bio;
+            document.getElementById('hero-motto').textContent = p.motto;
+            document.getElementById('hero-status-text').textContent = p.status;
+            document.getElementById('hero-photo').src = p.photo;
+
+            document.getElementById('about-photo').src = p.photo;
+            document.getElementById('about-fullname').textContent = p.name;
+            document.getElementById('about-role-sub').textContent = p.profession;
+            document.getElementById('about-birth').textContent = p.birth;
+            document.getElementById('about-domicile').textContent = p.domicile;
+            document.getElementById('about-last-edu').textContent = p.lastEdu;
+            document.getElementById('about-interests').textContent = p.interests;
+            document.getElementById('about-background').textContent = p.background;
+            document.getElementById('about-vision').textContent = p.vision;
+            document.getElementById('about-mission').textContent = p.mission;
+
+            // Kontak
+            document.getElementById('contact-email-text').textContent = p.email;
+            document.getElementById('contact-email-link').href = `mailto:${p.email}`;
+            document.getElementById('contact-wa-text').textContent = p.whatsappDisplay || p.whatsapp;
+            document.getElementById('contact-wa-link').href = `https://wa.me/${p.whatsapp.replace(/[^0-9]/g, '')}`;
+            document.getElementById('contact-ig-link').href = p.instagram;
+            document.getElementById('contact-li-link').href = p.linkedin;
+            document.getElementById('contact-gh-link').href = p.github;
+            document.getElementById('contact-location-text').textContent = p.domicile;
+
+            // Isi form edit admin
+            document.getElementById('edit-name').value = p.name;
+            document.getElementById('edit-profession').value = p.profession;
+            document.getElementById('edit-photo').value = p.photo;
+            document.getElementById('edit-bio').value = p.bio;
+            document.getElementById('edit-motto').value = p.motto;
+            document.getElementById('edit-domicile').value = p.domicile;
+            document.getElementById('edit-email').value = p.email;
+            document.getElementById('edit-wa').value = p.whatsapp;
+            document.getElementById('edit-interests').value = p.interests;
+            document.getElementById('edit-background').value = p.background;
+        }
+
+        function renderStats() {
+            document.getElementById('stat-projects').textContent = state.projects.length;
+            document.getElementById('stat-experience').textContent = state.experience.length;
+            document.getElementById('stat-certificates').textContent = state.certificates.length;
+            document.getElementById('stat-achievements').textContent = state.achievements.length;
+        }
+
+        function renderSkills() {
+            const container = document.getElementById('skills-grid');
+            const filtered = activeSkillCat === 'all' 
+                ? state.skills 
+                : state.skills.filter(s => s.category === activeSkillCat);
+
+            const catIcons = {
+                'Hard Skills': 'cpu',
+                'Soft Skills': 'users',
+                'Technical Skills': 'code-2',
+                'Digital Skills': 'monitor-smartphone',
+                'Creative Skills': 'palette'
+            };
+
+            container.innerHTML = filtered.map(skill => `
+                <div class="bg-white dark:bg-navy-900 p-6 rounded-2xl border border-slate-200/80 dark:border-navy-800 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-navy-800 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                            <i data-lucide="${catIcons[skill.category] || 'check-circle-2'}" class="w-5 h-5"></i>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300">
+                            ${skill.category}
+                        </span>
+                    </div>
+                    <h3 class="font-heading font-bold text-base text-navy-900 dark:text-white mb-2">${skill.name}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${skill.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderEducation() {
+            const container = document.getElementById('education-timeline');
+            container.innerHTML = state.education.map(edu => `
+                <div class="relative pl-6 sm:pl-10 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white dark:bg-navy-950 border-4 border-sky-600 dark:border-amber-400 group-hover:scale-125 transition-transform"></span>
+                    <div class="bg-slate-50 dark:bg-navy-900 p-6 rounded-2xl border border-slate-200/80 dark:border-navy-800 shadow-sm hover:shadow-md transition-all">
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 dark:bg-navy-800 text-sky-800 dark:text-sky-400 mb-3">
+                            ${edu.years}
+                        </span>
+                        <h3 class="font-heading text-lg sm:text-xl font-bold text-navy-900 dark:text-white">${edu.institution}</h3>
+                        <p class="text-sm font-semibold text-amber-600 dark:text-amber-400 mt-0.5">${edu.degree}</p>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">${edu.achievement}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderExperience() {
+            const container = document.getElementById('experience-list');
+            const filtered = activeExpCat === 'all'
+                ? state.experience
+                : state.experience.filter(e => e.category === activeExpCat);
+
+            container.innerHTML = filtered.map(exp => `
+                <div class="bg-white dark:bg-navy-900 p-6 rounded-2xl border border-slate-200/80 dark:border-navy-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-lg text-[11px] font-semibold bg-navy-50 dark:bg-navy-800 text-navy-800 dark:text-sky-400">
+                                ${exp.category}
+                            </span>
+                            <span class="text-xs font-medium text-slate-400 flex items-center gap-1">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${exp.period}
+                            </span>
+                        </div>
+                        <h3 class="font-heading text-lg font-bold text-navy-900 dark:text-white">${exp.role}</h3>
+                        <p class="text-sm font-semibold text-sky-600 dark:text-amber-400 mt-0.5 mb-3">${exp.title}</p>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${exp.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderProjects() {
+            const container = document.getElementById('projects-grid');
+            const emptyBox = document.getElementById('projects-empty');
+
+            const filtered = state.projects.filter(p => {
+                const matchCat = activeProjCat === 'all' || p.category === activeProjCat;
+                const q = searchQuery.toLowerCase();
+                const matchSearch = p.title.toLowerCase().includes(q) || 
+                                    p.desc.toLowerCase().includes(q) || 
+                                    (p.tech && p.tech.join(' ').toLowerCase().includes(q));
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyBox.classList.remove('hidden');
+                return;
+            }
+            emptyBox.classList.add('hidden');
+
+            container.innerHTML = filtered.map(proj => `
+                <article class="group bg-slate-50 dark:bg-navy-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-navy-800 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-card overflow-hidden bg-slate-200 dark:bg-navy-950 cursor-pointer" onclick="openProjectModal('${proj.id}')">
+                        <img src="${proj.image}" alt="${proj.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x500/1e293b/ffffff?text=Thumbnail+Karya'">
+                        <div class="absolute top-3 left-3">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-navy-900/85 text-white backdrop-blur-md">
+                                ${proj.category}
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/90 text-navy-900">
+                                ${proj.year}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-heading text-lg font-bold text-navy-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors cursor-pointer" onclick="openProjectModal('${proj.id}')">
+                                ${proj.title}
+                            </h3>
+                            <p class="text-xs font-medium text-amber-600 dark:text-amber-400 mt-1 mb-3">${proj.role}</p>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed mb-4">
+                                ${proj.desc}
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                ${(proj.tech || []).map(t => `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-white dark:bg-navy-800 border border-slate-200 dark:border-navy-700 text-slate-600 dark:text-slate-300">${t}</span>`).join('')}
+                            </div>
+
+                            <div class="flex items-center justify-between pt-4 border-t border-slate-200/80 dark:border-navy-800">
+                                <button onclick="openProjectModal('${proj.id}')" class="inline-flex items-center gap-1.5 text-xs font-bold text-navy-900 dark:text-sky-400 hover:underline">
+                                    <span>Lihat Detail</span>
+                                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                </button>
+                                ${proj.link && proj.link !== '#' ? `
+                                    <a href="${proj.link}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-slate-500 hover:text-navy-900 dark:hover:text-white flex items-center gap-1">
+                                        <span>Demo</span>
+                                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderAchievements() {
+            const container = document.getElementById('achievements-grid');
+            container.innerHTML = state.achievements.map(ach => `
+                <div class="bg-white dark:bg-navy-900 p-6 rounded-2xl border border-slate-200/80 dark:border-navy-800 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                            <i data-lucide="trophy" class="w-5 h-5"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-100/80 dark:bg-navy-800 text-amber-800 dark:text-amber-400">
+                            ${ach.level}
+                        </span>
+                    </div>
+                    <h3 class="font-heading text-base sm:text-lg font-bold text-navy-900 dark:text-white mb-1">${ach.title}</h3>
+                    <p class="text-xs font-semibold text-sky-600 dark:text-sky-400 mb-3">${ach.organizer} • ${ach.year}</p>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${ach.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderCertificates() {
+            const container = document.getElementById('certificates-grid');
+            container.innerHTML = state.certificates.map(cert => `
+                <div class="bg-slate-50 dark:bg-navy-900 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-navy-800 shadow-sm hover:shadow-md transition-all flex flex-col">
+                    <div class="aspect-cert bg-slate-200 dark:bg-navy-950 overflow-hidden cursor-pointer relative group" onclick="openCertModal('${cert.id}')">
+                        <img src="${cert.image}" alt="${cert.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/800x600/1e293b/ffffff?text=Sertifikat'">
+                        <div class="absolute inset-0 bg-navy-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-xl bg-white text-navy-900 text-xs font-bold flex items-center gap-1.5 shadow-lg">
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> Lihat Ukuran Penuh
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] font-semibold text-sky-600 dark:text-sky-400">${cert.issuer} • ${cert.date}</span>
+                            <h3 class="font-heading font-bold text-base text-navy-900 dark:text-white mt-1 mb-2">${cert.title}</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${cert.desc}</p>
+                        </div>
+                        <button onclick="openCertModal('${cert.id}')" class="mt-4 w-full py-2 rounded-xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-navy-700 text-xs font-semibold text-navy-900 dark:text-white hover:bg-slate-100 dark:hover:bg-navy-700 transition-colors">
+                            Perbesar Sertifikat
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderOrganizations() {
+            const container = document.getElementById('organization-grid');
+            container.innerHTML = state.organizations.map(org => `
+                <div class="bg-white dark:bg-navy-900 p-6 rounded-2xl border border-slate-200/80 dark:border-navy-800 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <h3 class="font-heading text-lg font-bold text-navy-900 dark:text-white">${org.name}</h3>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300">${org.period}</span>
+                    </div>
+                    <p class="text-sm font-semibold text-sky-600 dark:text-amber-400 mb-3">${org.role}</p>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-2"><strong>Tugas & Tanggung Jawab:</strong> ${org.duties}</p>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"><strong>Kontribusi & Program:</strong> ${org.contribution}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderPublications() {
+            const container = document.getElementById('publications-list');
+            container.innerHTML = state.publications.map(pub => `
+                <div class="bg-slate-50 dark:bg-navy-900 p-6 rounded-2xl border border-slate-200/80 dark:border-navy-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-100 dark:bg-navy-800 text-sky-800 dark:text-sky-400">${pub.type}</span>
+                            <span class="text-xs text-slate-400">${pub.year}</span>
+                        </div>
+                        <h3 class="font-heading text-base sm:text-lg font-bold text-navy-900 dark:text-white mb-1">${pub.title}</h3>
+                        <p class="text-xs font-medium text-amber-600 dark:text-amber-400 mb-3">${pub.publisher}</p>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${pub.abstract}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200/60 dark:border-navy-800">
+                        <a href="${pub.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-navy-900 dark:text-sky-400 hover:underline">
+                            <span>Baca Publikasi</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Daftar Item pada Panel Admin
+        function renderAdminLists() {
+            // Projects
+            document.getElementById('admin-projects-list').innerHTML = state.projects.map(p => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border dark:border-navy-800 text-sm">
+                    <div>
+                        <p class="font-bold">${p.title}</p>
+                        <p class="text-xs text-slate-500">${p.category} • ${p.year}</p>
+                    </div>
+                    <button onclick="window.adminDelete('projects', '${p.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-semibold hover:bg-rose-200">Hapus</button>
+                </div>
+            `).join('');
+
+            // Skills
+            document.getElementById('admin-skills-list').innerHTML = state.skills.map(s => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border dark:border-navy-800 text-sm">
+                    <div>
+                        <p class="font-bold">${s.name}</p>
+                        <p class="text-xs text-slate-500">${s.category}</p>
+                    </div>
+                    <button onclick="window.adminDelete('skills', '${s.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-semibold">Hapus</button>
+                </div>
+            `).join('');
+
+            // Experience
+            document.getElementById('admin-exp-list').innerHTML = state.experience.map(e => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border dark:border-navy-800 text-sm">
+                    <div>
+                        <p class="font-bold">${e.role} - ${e.title}</p>
+                        <p class="text-xs text-slate-500">${e.category} • ${e.period}</p>
+                    </div>
+                    <button onclick="window.adminDelete('experience', '${e.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-semibold">Hapus</button>
+                </div>
+            `).join('');
+
+            // Education
+            document.getElementById('admin-edu-list').innerHTML = state.education.map(ed => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border dark:border-navy-800 text-sm">
+                    <div>
+                        <p class="font-bold">${ed.institution}</p>
+                        <p class="text-xs text-slate-500">${ed.degree} (${ed.years})</p>
+                    </div>
+                    <button onclick="window.adminDelete('education', '${ed.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-semibold">Hapus</button>
+                </div>
+            `).join('');
+
+            // Achievements
+            document.getElementById('admin-ach-list').innerHTML = state.achievements.map(a => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 text-xs">
+                    <span class="font-semibold">${a.title} (${a.year})</span>
+                    <button onclick="window.adminDelete('achievements', '${a.id}')" class="text-rose-600 font-bold">Hapus</button>
+                </div>
+            `).join('');
+
+            // Certificates
+            document.getElementById('admin-cert-list').innerHTML = state.certificates.map(c => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 text-xs">
+                    <span class="font-semibold">${c.title} (${c.date})</span>
+                    <button onclick="window.adminDelete('certificates', '${c.id}')" class="text-rose-600 font-bold">Hapus</button>
+                </div>
+            `).join('');
+
+            // Messages
+            document.getElementById('admin-msg-count').textContent = state.messages.length;
+            const msgList = document.getElementById('admin-messages-list');
+            if (state.messages.length === 0) {
+                msgList.innerHTML = '<p class="text-sm text-slate-500">Belum ada pesan masuk dari pengunjung.</p>';
+            } else {
+                msgList.innerHTML = state.messages.map(m => `
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border dark:border-navy-800">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <p class="font-bold text-sm">${m.name} <span class="text-xs font-normal text-slate-500">(${m.email})</span></p>
+                                <p class="text-xs font-semibold text-sky-600">${m.subject}</p>
+                            </div>
+                            <span class="text-[11px] text-slate-400">${m.date || 'Baru saja'}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2">${m.body}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. INTERAKSI MODAL, TOAST, SHARE, PDF & FILTER
+        // ---------------------------------------------------------------------
+        window.showToast = function(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'error' ? 'bg-rose-600' : 'bg-navy-900 dark:bg-sky-600';
+            toast.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle'}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            if (window.lucide) window.lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        };
+
+        window.openProjectModal = function(id) {
+            const proj = state.projects.find(p => p.id === id);
+            if (!proj) return;
+            document.getElementById('modal-category-badge').textContent = proj.category;
+            document.getElementById('modal-image').src = proj.image;
+            document.getElementById('modal-title').textContent = proj.title;
+            document.getElementById('modal-year').textContent = proj.year;
+            document.getElementById('modal-subtitle').textContent = proj.role;
+            document.getElementById('modal-desc').textContent = proj.desc;
+            
+            const techWrapper = document.getElementById('modal-tech-wrapper');
+            const techTags = document.getElementById('modal-tech-tags');
+            if (proj.tech && proj.tech.length > 0) {
+                techWrapper.classList.remove('hidden');
+                techTags.innerHTML = proj.tech.map(t => `<span class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-800 text-navy-900 dark:text-sky-400">${t}</span>`).join('');
+            } else {
+                techWrapper.classList.add('hidden');
+            }
+
+            const extLink = document.getElementById('modal-external-link');
+            if (proj.link && proj.link !== '#') {
+                extLink.href = proj.link;
+                extLink.classList.remove('hidden');
+            } else {
+                extLink.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.openCertModal = function(id) {
+            const cert = state.certificates.find(c => c.id === id);
+            if (!cert) return;
+            document.getElementById('modal-category-badge').textContent = "Sertifikat Kompetensi";
+            document.getElementById('modal-image').src = cert.image;
+            document.getElementById('modal-title').textContent = cert.title;
+            document.getElementById('modal-year').textContent = cert.date;
+            document.getElementById('modal-subtitle').textContent = `Diterbitkan oleh: ${cert.issuer}`;
+            document.getElementById('modal-desc').textContent = cert.desc;
+            document.getElementById('modal-tech-wrapper').classList.add('hidden');
+            document.getElementById('modal-external-link').classList.add('hidden');
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeDetailModal = function() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        // Bagikan Website (Kompatibel dengan iFrame clipboard)
+        window.shareWebsite = function() {
+            const url = window.location.href;
+            if (navigator.share) {
+                navigator.share({
+                    title: state.profile.name + ' - E-Portofolio Profesional',
+                    text: state.profile.bio,
+                    url: url
+                }).catch(() => {});
+            } else {
+                const tempInput = document.createElement('input');
+                tempInput.value = url;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('Tautan portofolio berhasil disalin ke papan klip!');
+            }
+        };
+
+        // Unduh CV dalam format PDF nyata
+        window.downloadCVPDF = function() {
+            showToast('Menyiapkan dokumen CV PDF Anda...');
+            const p = state.profile;
+            document.getElementById('cv-name').textContent = p.name;
+            document.getElementById('cv-prof').textContent = p.profession;
+            document.getElementById('cv-contact').textContent = `Email: ${p.email} | WhatsApp: ${p.whatsappDisplay || p.whatsapp} | Domisili: ${p.domicile}`;
+            document.getElementById('cv-bio').textContent = p.bio;
+
+            document.getElementById('cv-edu-list').innerHTML = state.education.map(e => `
+                <div><strong>${e.institution}</strong> (${e.years}) — ${e.degree}</div>
+            `).join('');
+
+            document.getElementById('cv-exp-list').innerHTML = state.experience.map(ex => `
+                <div><strong>${ex.role}</strong> di ${ex.title} (${ex.period})</div>
+            `).join('');
+
+            document.getElementById('cv-skills-text').textContent = state.skills.map(s => s.name).join(' • ');
+
+            const element = document.getElementById('cv-print-template');
+            const opt = {
+                margin: 12,
+                filename: `CV_${p.name.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            if (window.html2pdf) {
+                html2pdf().set(opt).from(element).save().then(() => {
+                    showToast('Dokumen CV PDF berhasil diunduh!');
+                });
+            } else {
+                window.print();
+            }
+        };
+
+        // ---------------------------------------------------------------------
+        // 5. EVENT LISTENERS FILTER, FORM KONTAK & ADMIN CMS
+        // ---------------------------------------------------------------------
+        // Filter Keahlian
+        document.querySelectorAll('.skill-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.skill-tab-btn').forEach(b => {
+                    b.classList.remove('active', 'canva-gradient', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'dark:bg-navy-900', 'text-slate-600', 'dark:text-slate-300');
+                });
+                btn.classList.add('active', 'canva-gradient', 'text-white', 'shadow-sm');
+                btn.classList.remove('bg-white', 'dark:bg-navy-900', 'text-slate-600', 'dark:text-slate-300');
+                activeSkillCat = btn.dataset.skillCat;
+                renderSkills();
+                if (window.lucide) window.lucide.createIcons();
+            });
+        });
+
+        // Filter Pengalaman
+        document.querySelectorAll('.exp-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.exp-tab-btn').forEach(b => {
+                    b.classList.remove('active', 'canva-gradient', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'dark:bg-navy-900', 'text-slate-600', 'dark:text-slate-300');
+                });
+                btn.classList.add('active', 'canva-gradient', 'text-white', 'shadow-sm');
+                btn.classList.remove('bg-white', 'dark:bg-navy-900', 'text-slate-600', 'dark:text-slate-300');
+                activeExpCat = btn.dataset.expCat;
+                renderExperience();
+                if (window.lucide) window.lucide.createIcons();
+            });
+        });
+
+        // Filter Proyek
+        document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.proj-filter-btn').forEach(b => {
+                    b.classList.remove('active', 'canva-gradient', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-slate-100', 'dark:bg-navy-900', 'text-slate-700', 'dark:text-slate-300');
+                });
+                btn.classList.add('active', 'canva-gradient', 'text-white', 'shadow-sm');
+                btn.classList.remove('bg-slate-100', 'dark:bg-navy-900', 'text-slate-700', 'dark:text-slate-300');
+                activeProjCat = btn.dataset.projCat;
+                renderProjects();
+                if (window.lucide) window.lucide.createIcons();
+            });
+        });
+
+        // Pencarian Proyek
+        document.getElementById('project-search').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderProjects();
+            if (window.lucide) window.lucide.createIcons();
+        });
+
+        // Formulir Kontak
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('msg-name').value.trim();
+            const email = document.getElementById('msg-email').value.trim();
+            const subject = document.getElementById('msg-subject').value.trim();
+            const body = document.getElementById('msg-body').value.trim();
+
+            if (!name || !email || !subject || !body) {
+                showToast('Harap lengkapi seluruh kolom formulir pesan.', 'error');
+                return;
+            }
+            if (!email.includes('@')) {
+                showToast('Format alamat email tidak valid.', 'error');
+                return;
+            }
+
+            const newMsg = {
+                name,
+                email,
+                subject,
+                body,
+                date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+            };
+
+            await addItemToCloud('messages', newMsg);
+            e.target.reset();
+            showToast('Terima kasih! Pesan Anda telah berhasil dikirim.');
+        });
+
+        // ---------------------------------------------------------------------
+        // 6. LOGIKA PANEL ADMINISTRATOR
+        // ---------------------------------------------------------------------
+        window.toggleAdminView = function(showAdmin) {
+            const pub = document.getElementById('public-view');
+            const adm = document.getElementById('admin-view');
+            if (showAdmin) {
+                pub.classList.add('hidden');
+                adm.classList.remove('hidden');
+                window.scrollTo({ top: 0 });
+            } else {
+                adm.classList.add('hidden');
+                pub.classList.remove('hidden');
+            }
+            if (window.lucide) window.lucide.createIcons();
+        };
+
+        window.enterDemoAdmin = function() {
+            document.getElementById('admin-login-box').classList.add('hidden');
+            document.getElementById('admin-dashboard-content').classList.remove('hidden');
+            document.getElementById('admin-logout-btn').classList.remove('hidden');
+            showToast('Berhasil masuk ke Panel Pengelola Konten.');
+        };
+
+        document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('admin-email').value;
+            const pass = document.getElementById('admin-password').value;
+            if (auth && email && pass) {
+                try {
+                    await signInWithEmailAndPassword(auth, email, pass);
+                    enterDemoAdmin();
+                } catch (err) {
+                    showToast('Login Firebase gagal. Gunakan Mode Pengelola Langsung atau periksa kredensial.', 'error');
+                }
+            }
+        });
+
+        window.adminLogout = async function() {
+            if (auth) {
+                try { await signOut(auth); } catch (e) {}
+            }
+            document.getElementById('admin-dashboard-content').classList.add('hidden');
+            document.getElementById('admin-logout-btn').classList.add('hidden');
+            document.getElementById('admin-login-box').classList.remove('hidden');
+            showToast('Anda telah keluar dari sesi Administrator.');
+        };
+
+        window.switchAdminTab = function(tabName) {
+            document.querySelectorAll('.admin-tab-btn').forEach(b => {
+                b.classList.remove('active', 'bg-navy-900', 'text-white', 'dark:bg-sky-600');
+                b.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+            event.target.classList.add('active', 'bg-navy-900', 'text-white', 'dark:bg-sky-600');
+            event.target.classList.remove('text-slate-600', 'dark:text-slate-300');
+
+            document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`admin-panel-${tabName}`).classList.remove('hidden');
+        };
+
+        window.adminDelete = async function(colName, id) {
+            await deleteItemFromCloud(colName, id);
+            showToast('Data berhasil dihapus.');
+        };
+
+        // Helper baca file gambar lokal menjadi ObjectURL untuk preview instan
+        function handleImageUpload(fileInputId, targetUrlInputId) {
+            const fileInput = document.getElementById(fileInputId);
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const objUrl = URL.createObjectURL(file);
+                    document.getElementById(targetUrlInputId).value = objUrl;
+                    showToast('Gambar berhasil dimuat untuk pratinjau!');
+                }
+            });
+        }
+        handleImageUpload('upload-profile-file', 'edit-photo');
+        handleImageUpload('proj-file', 'proj-image');
+
+        // Form Submit Admin: Edit Profil
+        document.getElementById('form-edit-profile').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fullName = document.getElementById('edit-name').value.trim();
+            const initials = fullName.replace(/[^a-zA-Z ]/g, '').split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase() || 'NP';
+            
+            const updated = {
+                ...state.profile,
+                name: fullName,
+                initials,
+                profession: document.getElementById('edit-profession').value.trim(),
+                photo: document.getElementById('edit-photo').value.trim() || state.profile.photo,
+                bio: document.getElementById('edit-bio').value.trim(),
+                motto: document.getElementById('edit-motto').value.trim(),
+                domicile: document.getElementById('edit-domicile').value.trim(),
+                email: document.getElementById('edit-email').value.trim(),
+                whatsapp: document.getElementById('edit-wa').value.trim(),
+                whatsappDisplay: document.getElementById('edit-wa').value.trim(),
+                interests: document.getElementById('edit-interests').value.trim(),
+                background: document.getElementById('edit-background').value.trim()
+            };
+            await syncProfileToCloud(updated);
+            showToast('Profil portofolio berhasil diperbarui!');
+        });
+
+        // Form Submit Admin: Tambah Karya
+        document.getElementById('form-add-project').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const techRaw = document.getElementById('proj-tech').value;
+            const newProj = {
+                title: document.getElementById('proj-title').value.trim(),
+                category: document.getElementById('proj-category').value,
+                year: document.getElementById('proj-year').value.trim(),
+                role: document.getElementById('proj-role').value.trim(),
+                tech: techRaw.split(',').map(t => t.trim()).filter(Boolean),
+                link: document.getElementById('proj-link').value.trim() || '#',
+                image: document.getElementById('proj-image').value.trim() || 'https://placehold.co/800x500/0f172a/ffffff?text=Karya+Baru',
+                desc: document.getElementById('proj-desc').value.trim()
+            };
+            await addItemToCloud('projects', newProj);
+            e.target.reset();
+            showToast('Karya baru berhasil ditambahkan ke galeri!');
+        });
+
+        // Form Submit Admin: Tambah Keahlian
+        document.getElementById('form-add-skill').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await addItemToCloud('skills', {
+                name: document.getElementById('skill-name').value.trim(),
+                category: document.getElementById('skill-cat').value,
+                desc: document.getElementById('skill-desc').value.trim()
+            });
+            e.target.reset();
+            showToast('Keahlian baru ditambahkan!');
+        });
+
+        // Form Submit Admin: Tambah Pengalaman
+        document.getElementById('form-add-exp').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await addItemToCloud('experience', {
+                title: document.getElementById('exp-title').value.trim(),
+                role: document.getElementById('exp-role').value.trim(),
+                category: document.getElementById('exp-cat').value,
+                period: document.getElementById('exp-period').value.trim(),
+                desc: document.getElementById('exp-desc').value.trim()
+            });
+            e.target.reset();
+            showToast('Pengalaman baru ditambahkan!');
+        });
+
+        // Form Submit Admin: Tambah Pendidikan
+        document.getElementById('form-add-edu').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await addItemToCloud('education', {
+                institution: document.getElementById('edu-inst').value.trim(),
+                degree: document.getElementById('edu-degree').value.trim(),
+                years: document.getElementById('edu-years').value.trim(),
+                achievement: document.getElementById('edu-note').value.trim()
+            });
+            e.target.reset();
+            showToast('Riwayat pendidikan ditambahkan!');
+        });
+
+        // Form Submit Admin: Tambah Prestasi
+        document.getElementById('form-add-ach').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await addItemToCloud('achievements', {
+                title: document.getElementById('ach-title').value.trim(),
+                level: document.getElementById('ach-level').value,
+                year: document.getElementById('ach-year').value.trim(),
+                organizer: document.getElementById('ach-org').value.trim(),
+                desc: document.getElementById('ach-desc').value.trim()
+            });
+            e.target.reset();
+            showToast('Prestasi baru disimpan!');
+        });
+
+        // Form Submit Admin: Tambah Sertifikat
+        document.getElementById('form-add-cert').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await addItemToCloud('certificates', {
+                title: document.getElementById('cert-title').value.trim(),
+                issuer: document.getElementById('cert-issuer').value.trim(),
+                date: document.getElementById('cert-date').value.trim(),
+                image: document.getElementById('cert-image').value.trim() || 'https://placehold.co/800x600/0f172a/ffffff?text=Sertifikat+Baru',
+                desc: document.getElementById('cert-desc').value.trim()
+            });
+            e.target.reset();
+            showToast('Sertifikat baru disimpan!');
+        });
+
+        // ---------------------------------------------------------------------
+        // 7. THEME TOGGLE, MOBILE MENU, SCROLL REVEAL & WINDOW ONLOAD
+        // ---------------------------------------------------------------------
+        // 7. NAVIGASI HALAMAN, THEME TOGGLE, MOBILE MENU, SCROLL REVEAL & ONLOAD
+        // ---------------------------------------------------------------------
+        window.navigateToSection = function(sectionId) {
+            // Pastikan tampilan publik aktif
+            document.getElementById('admin-view').classList.add('hidden');
+            document.getElementById('public-view').classList.remove('hidden');
+
+            // Sembunyikan semua section, tampilkan hanya section yang dipilih
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            const targetSec = document.getElementById(sectionId) || document.getElementById('home');
+            targetSec.classList.remove('hidden');
+
+            // Perbarui status aktif pada menu navigasi atas
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.dataset.target === sectionId) {
+                    link.classList.add('bg-purple-50', 'text-[#7d2ae8]', 'dark:bg-navy-800', 'dark:text-[#00c4cc]', 'font-semibold');
+                } else {
+                    link.classList.remove('bg-purple-50', 'text-[#7d2ae8]', 'dark:bg-navy-800', 'dark:text-[#00c4cc]', 'font-semibold');
+                }
+            });
+
+            // Tutup menu mobile jika sedang terbuka
+            document.getElementById('mobile-menu').classList.add('hidden');
+
+            // Gulir ke atas dan jalankan animasi reveal
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => {
+                handleScrollEffects();
+                if (window.lucide) window.lucide.createIcons();
+            }, 50);
+        };
+
+        // Tangkap klik pada semua link navbar desktop dan mobile
+        document.querySelectorAll('.nav-link, .mobile-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = link.dataset.target;
+                if (target) {
+                    navigateToSection(target);
+                }
+            });
+        });
+
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Scroll Reveal & Tombol Back-to-Top
+        function handleScrollEffects() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            reveals.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < windowHeight - 40) {
+                    el.classList.add('active');
+                }
+            });
+
+            const scrollTopBtn = document.getElementById('scroll-top-btn');
+            if (window.scrollY > 400) {
+                scrollTopBtn.classList.remove('opacity-0', 'invisible', 'translate-y-4');
+            } else {
+                scrollTopBtn.classList.add('opacity-0', 'invisible', 'translate-y-4');
+            }
+        }
+        window.addEventListener('scroll', handleScrollEffects);
+
+        // Inisialisasi saat halaman selesai dimuat
+        window.onload = async function() {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            renderAll();
+            navigateToSection('home');
+            await initFirebase();
+
+            // Sembunyikan loader
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            loader.style.visibility = 'hidden';
+        };
+    </script>
+</body>
+</html>
