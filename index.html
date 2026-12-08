@@ -231,14 +231,14 @@
 
                     <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white leading-tight tracking-tight">
                         Halo, Saya <br>
-                        <span id="hero-name" class="canva-text-gradient">[Nama Lengkap Anda]</span>
+                        <span id="hero-name" class="canva-text-gradient">[Andrean Putra Fermana]</span>
                     </h1>
 
                     <p id="hero-profession" class="text-lg sm:text-xl font-bold text-[#7d2ae8] dark:text-[#00c4cc]">
                         [Placeholder: Pendidik / Desainer Media Digital / Pengembang Web]
                     </p>
 
-                    <p id="hero-bio" class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                    <p id="hero-bio" class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl text-justify">
                         [Placeholder: Deskripsi singkat profesional mengenai fokus keahlian Anda dalam menggabungkan inovasi teknologi, desain visual, dan pengembangan edukasi untuk menciptakan solusi yang berdampak.]
                     </p>
 
@@ -265,7 +265,7 @@
 
                 <!-- Foto Profil Hero (Dengan Bingkai Seleksi Khas Kanvas Canva) -->
                 <div class="lg:col-span-5 flex justify-center reveal">
-                    <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
+                    <div class="relative w-64 sm:w-72 lg:w-80 aspect-[3/4]">
                         <!-- Dekorasi Gradien Latar -->
                         <div class="absolute -inset-2 canva-gradient rounded-3xl rotate-3 opacity-20 blur-md"></div>
                         <!-- Bounding Box Khas Editor Canva -->
@@ -475,10 +475,10 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                     <!-- Kartu Biodata Singkat -->
                     <div class="lg:col-span-4 bg-slate-50 dark:bg-navy-900 p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-navy-800 shadow-sm reveal">
-                        <div class="w-28 h-28 rounded-2xl overflow-hidden mb-6 border-2 border-white dark:border-navy-700 shadow-md">
+                        <div class="w-32 aspect-[3/4] rounded-2xl overflow-hidden mb-6 border-2 border-white dark:border-navy-700 shadow-md">
                             <img id="about-photo" src="https://placehold.co/400x400/1e293b/ffffff?text=Foto+Diri" alt="Foto Tentang Saya" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400/1e293b/ffffff?text=Foto'">
                         </div>
-                        <h3 id="about-fullname" class="font-heading text-xl font-bold text-navy-900 dark:text-white">[Nama Lengkap Anda]</h3>
+                        <h3 id="about-fullname" class="font-heading text-xl font-bold text-navy-900 dark:text-white">[Andrean Putra Fermana]</h3>
                         <p id="about-role-sub" class="text-sm text-sky-600 dark:text-sky-400 font-medium mb-6">[Identitas Profesional]</p>
 
                         <ul class="space-y-4 text-sm border-t border-slate-200 dark:border-navy-800 pt-6">
@@ -931,7 +931,7 @@
     <div class="hidden">
         <div id="cv-print-template" class="p-8 bg-white text-slate-900 font-sans max-w-[800px]">
             <div class="border-b-2 border-navy-900 pb-4 mb-6">
-                <h1 id="cv-name" class="text-2xl font-bold text-navy-900 uppercase tracking-wide">[NAMA LENGKAP ANDA]</h1>
+                <h1 id="cv-name" class="text-2xl font-bold text-navy-900 uppercase tracking-wide">[Andrean Putra Fermana]</h1>
                 <p id="cv-prof" class="text-sm font-semibold text-sky-700 mt-1">[Identitas Profesional]</p>
                 <p id="cv-contact" class="text-xs text-slate-600 mt-2">Email: [email@domain.com] | Domisili: [Kota, Indonesia]</p>
             </div>
@@ -1017,13 +1017,13 @@
         <div id="admin-dashboard-content" class="hidden max-w-7xl mx-auto px-4 sm:px-8 py-8">
             <!-- Navigasi Tab Admin -->
             <div class="flex flex-wrap gap-2 mb-8 bg-white dark:bg-navy-900 p-2 rounded-2xl border border-slate-200 dark:border-navy-800 shadow-sm">
-                <button onclick="switchAdminTab('profile')" class="admin-tab-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-white dark:bg-sky-600">Profil & Kontak</button>
-                <button onclick="switchAdminTab('projects')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Kelola Karya</button>
-                <button onclick="switchAdminTab('skills')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Keahlian</button>
-                <button onclick="switchAdminTab('experience')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Pengalaman</button>
-                <button onclick="switchAdminTab('education')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Pendidikan</button>
-                <button onclick="switchAdminTab('achievements')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Prestasi & Sertifikat</button>
-                <button onclick="switchAdminTab('messages')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Pesan Masuk (<span id="admin-msg-count">0</span>)</button>
+                <button onclick="switchAdminTab('profile', this)" class="admin-tab-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-white dark:bg-sky-600">Profil & Kontak</button>
+                <button onclick="switchAdminTab('projects', this)" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Kelola Karya</button>
+                <button onclick="switchAdminTab('skills', this)" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Keahlian</button>
+                <button onclick="switchAdminTab('experience', this)" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Pengalaman</button>
+                <button onclick="switchAdminTab('education', this)" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Pendidikan</button>
+                <button onclick="switchAdminTab('achievements', this)" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Prestasi & Sertifikat</button>
+                <button onclick="switchAdminTab('messages', this)" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800">Pesan Masuk (<span id="admin-msg-count">0</span>)</button>
             </div>
 
             <!-- TAB 1: EDIT PROFIL & KONTAK -->
@@ -1041,7 +1041,7 @@
                     <div class="md:col-span-2">
                         <label class="block text-xs font-semibold mb-1">URL Foto Profil (atau unggah gambar dari perangkat)</label>
                         <div class="flex flex-col sm:flex-row gap-3">
-                            <input type="url" id="edit-photo" placeholder=placeholder="https://..." class="flex-1 px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
+                            <input type="url" id="edit-photo" placeholder="https://..." class="flex-1 px-3.5 py-2.5 rounded-xl border dark:bg-navy-950 dark:border-navy-700 text-sm">
                             <input type="file" id="upload-profile-file" accept="image/*" class="text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100">
                         </div>
                     </div>
@@ -1237,21 +1237,21 @@
         // Import Firebase SDK (Modular v11)
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, collection, addDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, collection, addDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // ---------------------------------------------------------------------
-        // 1. STATE DATA AWAL (MENGGUNAKAN PLACEHOLDER PROFESIONAL YANG JELAS)
+        // 1. STATE DATA AWAL (MENGGUNAKAN PLACEHOLDER PROFESIONAL & DATA ANDA)
         // ---------------------------------------------------------------------
         const defaultPortfolioData = {
             profile: {
-                name: "[Nama Lengkap Anda]",
+                name: "Andrean Putra Fermana",
                 initials: "NP",
                 badge: "Tersedia untuk Kolaborasi & Proyek Profesional",
-                profession: "[Profesi Utama Anda, misal: Pendidik & Desainer Media Digital]",
-                bio: "[Placeholder Bio: Deskripsi singkat mengenai identitas profesional Anda, fokus keahlian, serta komitmen dalam menghadirkan karya inovatif yang memberikan nilai tambah bagi masyarakat dan dunia pendidikan.]",
-                motto: "[Placeholder Motto: Berkarya dengan integritas, bertumbuh melalui pembelajaran berkelanjutan, dan berdampak lewat inovasi.]",
+                profession: "Guru Profesional, Videografer, Fotografer, Editor dan Design Grafis",
+                bio: "Memiliki kompetensi dalam desain grafis, fotografi, videografi, video editing, dan pengembangan media pembelajaran digital berbasis website. Saya berkomitmen untuk terus mengembangkan kreativitas, mengintegrasikan teknologi dalam pembelajaran, serta menghasilkan karya inovatif, edukatif, dan solutif yang memberikan nilai tambah bagi masyarakat dan dunia pendidikan. Dengan semangat belajar sepanjang hayat, saya percaya bahwa inovasi dan kolaborasi merupakan kunci untuk menciptakan perubahan yang positif dan bermakna.",
+                motto: "Motto: Berkarya dengan integritas, bertumbuh melalui pembelajaran berkelanjutan, dan berdampak lewat inovasi.",
                 status: "[Terverifikasi / Aktif]",
-                photo: "https://placehold.co/600x600/0f172a/ffffff?text=Foto+Profil+Anda",
+                photo: "https://lh3.googleusercontent.com/d/1Wzpq01H4L0X0ooisyASAhkgTfLjv6QN_",
                 birth: "[Tempat, DD Bulan YYYY]",
                 domicile: "[Kota Domisili, Provinsi, Indonesia]",
                 lastEdu: "[Jenjang & Program Studi Terakhir Anda]",
@@ -1372,53 +1372,53 @@
             achievements: [
                 {
                     id: "ach-1",
-                    title: "[Placeholder Nama Prestasi / Penghargaan Pertama]",
+                    title: "Terbaik V Fotografi - Pekan Seni Mahasiswa (PESEKMA) Nasional",
                     level: "Tingkat Nasional",
-                    organizer: "[Nama Institusi Penyelenggara]",
-                    year: "2025",
-                    desc: "[Deskripsi singkat mengenai kategori perlombaan, karya yang diajukan, dan pencapaian yang diraih.]"
+                    organizer: "Universitas Negeri Bengkulu",
+                    year: "2023",
+                    desc: "Meraih peringkat Terbaik V dalam cabang lomba fotografi pada ajang Pekan Seni Mahasiswa (PESEKMA) tingkat Nasional."
                 },
                 {
                     id: "ach-2",
-                    title: "[Placeholder Nama Prestasi / Penghargaan Kedua]",
+                    title: "Terbaik 1 Kategori Still Life Photography",
                     level: "Tingkat Daerah / Provinsi",
-                    organizer: "[Nama Institusi Penyelenggara]",
-                    year: "2024",
-                    desc: "[Deskripsi singkat mengenai kontribusi dan hasil evaluasi dewan juri pada ajang tersebut.]"
+                    organizer: "KPI Festival IAIN Curup",
+                    year: "2023",
+                    desc: "Meraih juara pertama pada cabang perlombaan Still Life Photography dalam gelaran KPI Festival IAIN Curup."
                 }
             ],
             certificates: [
                 {
                     id: "cert-1",
-                    title: "[TERBAIK V FOTOGRAFI, Kegiatan Pekan Seni Mahasiswa (PESEKMA) Tingkat Nasioanl]",
-                    issuer: "[Universitas Negeri Bengkulu]",
+                    title: "TERBAIK V FOTOGRAFI, Kegiatan Pekan Seni Mahasiswa (PESEKMA) Tingkat Nasional",
+                    issuer: "Universitas Negeri Bengkulu",
                     date: "2023",
                     image: "https://lh3.googleusercontent.com/d/1mPNCcHZ7yDz4QsRJas8V-SjCk5zQZlcI",
-                    desc: "[Mendapatkan juara V dalam kegiatan lomba Fotografi tingkat Nasional.]"
+                    desc: "Penghargaan juara V dalam kegiatan lomba Fotografi tingkat Nasional pada ajang Pekan Seni Mahasiswa (PESEKMA)."
                 },
                 {
                     id: "cert-2",
-                    title: "[Terbaik 1 Kategori Stil Life Photography]",
-                    issuer: "[KPI Festival IAIN Curup]",
+                    title: "Terbaik 1 Kategori Still Life Photography",
+                    issuer: "KPI Festival IAIN Curup",
                     date: "2023",
                     image: "https://lh3.googleusercontent.com/d/1Yc1l-PIycza25JtDh4nRtWlG6qMMglQN",
-                    desc: "[Mendapatkan juara 1 pada kegiatan perlombaan cabang lomba stil life photography"
+                    desc: "Penghargaan juara 1 pada kegiatan perlombaan cabang lomba Still Life Photography."
                 },
                 {
-                    id: "cert-1",
-                    title: "[Pelatihan Broadcasting dan Master Of Ceremony]",
-                    issuer: "[Prodi KPI, Fakultas FUAD, IAIN Curup]",
+                    id: "cert-3",
+                    title: "Pelatihan Broadcasting dan Master Of Ceremony",
+                    issuer: "Prodi KPI, Fakultas FUAD, IAIN Curup",
                     date: "2022",
                     image: "https://lh3.googleusercontent.com/d/1FTBNWZkThTK-w8E4O1tcLzw4a7leBvBP",
-                    desc: "[memiliki pemahaman dan keahlian dalam bidang broadcasting dan MC.]"
+                    desc: "Sertifikat kompetensi dan pemahaman praktis dalam bidang penyiaran (broadcasting) dan pembawa acara (Master of Ceremony)."
                 },
                 {
-                    id: "cert-1",
-                    title: "[BIMTEK PEMBELAJARAN PENDIDIKAN INKLUSI]",
-                    issuer: "[PPG Prajabatan Universitas Negeri Surabaya]",
+                    id: "cert-4",
+                    title: "BIMTEK PEMBELAJARAN PENDIDIKAN INKLUSI",
+                    issuer: "PPG Prajabatan Universitas Negeri Surabaya",
                     date: "2026",
                     image: "https://lh3.googleusercontent.com/d/12pQvKdDkZ4OzdNeAnHF89NrpMR57H2rm",
-                    desc: "[Memahami konsep, prinsip, dan pentingnya pembelajaran inklusif.]"
+                    desc: "Bimbingan teknis mengenai konsep, prinsip, serta penerapan pembelajaran pendidikan inklusif."
                 }
             ],
             organizations: [
@@ -1487,7 +1487,6 @@
                     auth = getAuth(app);
                     db = getFirestore(app);
 
-                    // Autentikasi awal wajib sebelum akses Firestore
                     if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                         await signInWithCustomToken(auth, __initial_auth_token);
                     } else {
@@ -1510,11 +1509,10 @@
             }
         }
 
-        // Sinkronisasi Real-time dari Firestore (Strict Path Rule 1)
+        // Sinkronisasi Real-time dari Firestore
         function subscribeRealtimeData() {
             if (!db || !currentUser) return;
 
-            // 1. Dokumen Profil Utama
             const profileDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_meta', 'main_profile');
             onSnapshot(profileDocRef, (snap) => {
                 if (snap.exists()) {
@@ -1523,7 +1521,6 @@
                 }
             }, (err) => console.error("Snapshot profile error:", err));
 
-            // 2. Koleksi Dinamis (Karya, Keahlian, Pengalaman, Pendidikan, Prestasi, Sertifikat, Pesan)
             const collections = ['projects', 'skills', 'experience', 'education', 'achievements', 'certificates', 'messages'];
             collections.forEach(colName => {
                 const colRef = collection(db, 'artifacts', appId, 'public', 'data', `portfolio_${colName}`);
@@ -1536,7 +1533,6 @@
             });
         }
 
-        // Simpan Data ke Cloud (Jika tersedia) & Perbarui UI
         async function syncProfileToCloud(newProfile) {
             state.profile = newProfile;
             renderAll();
@@ -1882,7 +1878,6 @@
 
         // Render Daftar Item pada Panel Admin
         function renderAdminLists() {
-            // Projects
             document.getElementById('admin-projects-list').innerHTML = state.projects.map(p => `
                 <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border dark:border-navy-800 text-sm">
                     <div>
@@ -1893,7 +1888,6 @@
                 </div>
             `).join('');
 
-            // Skills
             document.getElementById('admin-skills-list').innerHTML = state.skills.map(s => `
                 <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border dark:border-navy-800 text-sm">
                     <div>
@@ -1904,7 +1898,6 @@
                 </div>
             `).join('');
 
-            // Experience
             document.getElementById('admin-exp-list').innerHTML = state.experience.map(e => `
                 <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border dark:border-navy-800 text-sm">
                     <div>
@@ -1915,7 +1908,6 @@
                 </div>
             `).join('');
 
-            // Education
             document.getElementById('admin-edu-list').innerHTML = state.education.map(ed => `
                 <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border dark:border-navy-800 text-sm">
                     <div>
@@ -1926,7 +1918,6 @@
                 </div>
             `).join('');
 
-            // Achievements
             document.getElementById('admin-ach-list').innerHTML = state.achievements.map(a => `
                 <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 text-xs">
                     <span class="font-semibold">${a.title} (${a.year})</span>
@@ -1934,7 +1925,6 @@
                 </div>
             `).join('');
 
-            // Certificates
             document.getElementById('admin-cert-list').innerHTML = state.certificates.map(c => `
                 <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 text-xs">
                     <span class="font-semibold">${c.title} (${c.date})</span>
@@ -1942,7 +1932,6 @@
                 </div>
             `).join('');
 
-            // Messages
             document.getElementById('admin-msg-count').textContent = state.messages.length;
             const msgList = document.getElementById('admin-messages-list');
             if (state.messages.length === 0) {
@@ -2035,7 +2024,6 @@
             modal.classList.remove('flex');
         };
 
-        // Bagikan Website (Kompatibel dengan iFrame clipboard)
         window.shareWebsite = function() {
             const url = window.location.href;
             if (navigator.share) {
@@ -2055,7 +2043,6 @@
             }
         };
 
-        // Unduh CV dalam format PDF nyata
         window.downloadCVPDF = function() {
             showToast('Menyiapkan dokumen CV PDF Anda...');
             const p = state.profile;
@@ -2095,7 +2082,6 @@
         // ---------------------------------------------------------------------
         // 5. EVENT LISTENERS FILTER, FORM KONTAK & ADMIN CMS
         // ---------------------------------------------------------------------
-        // Filter Keahlian
         document.querySelectorAll('.skill-tab-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.skill-tab-btn').forEach(b => {
@@ -2110,7 +2096,6 @@
             });
         });
 
-        // Filter Pengalaman
         document.querySelectorAll('.exp-tab-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.exp-tab-btn').forEach(b => {
@@ -2125,7 +2110,6 @@
             });
         });
 
-        // Filter Proyek
         document.querySelectorAll('.proj-filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.proj-filter-btn').forEach(b => {
@@ -2140,14 +2124,12 @@
             });
         });
 
-        // Pencarian Proyek
         document.getElementById('project-search').addEventListener('input', (e) => {
             searchQuery = e.target.value;
             renderProjects();
             if (window.lucide) window.lucide.createIcons();
         });
 
-        // Formulir Kontak
         document.getElementById('contact-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const name = document.getElementById('msg-name').value.trim();
@@ -2225,13 +2207,15 @@
             showToast('Anda telah keluar dari sesi Administrator.');
         };
 
-        window.switchAdminTab = function(tabName) {
+        window.switchAdminTab = function(tabName, btnEl) {
             document.querySelectorAll('.admin-tab-btn').forEach(b => {
                 b.classList.remove('active', 'bg-navy-900', 'text-white', 'dark:bg-sky-600');
                 b.classList.add('text-slate-600', 'dark:text-slate-300');
             });
-            event.target.classList.add('active', 'bg-navy-900', 'text-white', 'dark:bg-sky-600');
-            event.target.classList.remove('text-slate-600', 'dark:text-slate-300');
+            if (btnEl) {
+                btnEl.classList.add('active', 'bg-navy-900', 'text-white', 'dark:bg-sky-600');
+                btnEl.classList.remove('text-slate-600', 'dark:text-slate-300');
+            }
 
             document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
             document.getElementById(`admin-panel-${tabName}`).classList.remove('hidden');
@@ -2242,7 +2226,6 @@
             showToast('Data berhasil dihapus.');
         };
 
-        // Helper baca file gambar lokal menjadi ObjectURL untuk preview instan
         function handleImageUpload(fileInputId, targetUrlInputId) {
             const fileInput = document.getElementById(fileInputId);
             fileInput.addEventListener('change', (e) => {
@@ -2257,7 +2240,6 @@
         handleImageUpload('upload-profile-file', 'edit-photo');
         handleImageUpload('proj-file', 'proj-image');
 
-        // Form Submit Admin: Edit Profil
         document.getElementById('form-edit-profile').addEventListener('submit', async (e) => {
             e.preventDefault();
             const fullName = document.getElementById('edit-name').value.trim();
@@ -2282,7 +2264,6 @@
             showToast('Profil portofolio berhasil diperbarui!');
         });
 
-        // Form Submit Admin: Tambah Karya
         document.getElementById('form-add-project').addEventListener('submit', async (e) => {
             e.preventDefault();
             const techRaw = document.getElementById('proj-tech').value;
@@ -2301,7 +2282,6 @@
             showToast('Karya baru berhasil ditambahkan ke galeri!');
         });
 
-        // Form Submit Admin: Tambah Keahlian
         document.getElementById('form-add-skill').addEventListener('submit', async (e) => {
             e.preventDefault();
             await addItemToCloud('skills', {
@@ -2313,7 +2293,6 @@
             showToast('Keahlian baru ditambahkan!');
         });
 
-        // Form Submit Admin: Tambah Pengalaman
         document.getElementById('form-add-exp').addEventListener('submit', async (e) => {
             e.preventDefault();
             await addItemToCloud('experience', {
@@ -2327,7 +2306,6 @@
             showToast('Pengalaman baru ditambahkan!');
         });
 
-        // Form Submit Admin: Tambah Pendidikan
         document.getElementById('form-add-edu').addEventListener('submit', async (e) => {
             e.preventDefault();
             await addItemToCloud('education', {
@@ -2340,7 +2318,6 @@
             showToast('Riwayat pendidikan ditambahkan!');
         });
 
-        // Form Submit Admin: Tambah Prestasi
         document.getElementById('form-add-ach').addEventListener('submit', async (e) => {
             e.preventDefault();
             await addItemToCloud('achievements', {
@@ -2354,7 +2331,6 @@
             showToast('Prestasi baru disimpan!');
         });
 
-        // Form Submit Admin: Tambah Sertifikat
         document.getElementById('form-add-cert').addEventListener('submit', async (e) => {
             e.preventDefault();
             await addItemToCloud('certificates', {
@@ -2369,23 +2345,18 @@
         });
 
         // ---------------------------------------------------------------------
-        // 7. THEME TOGGLE, MOBILE MENU, SCROLL REVEAL & WINDOW ONLOAD
-        // ---------------------------------------------------------------------
         // 7. NAVIGASI HALAMAN, THEME TOGGLE, MOBILE MENU, SCROLL REVEAL & ONLOAD
         // ---------------------------------------------------------------------
         window.navigateToSection = function(sectionId) {
-            // Pastikan tampilan publik aktif
             document.getElementById('admin-view').classList.add('hidden');
             document.getElementById('public-view').classList.remove('hidden');
 
-            // Sembunyikan semua section, tampilkan hanya section yang dipilih
             document.querySelectorAll('.page-section').forEach(sec => {
                 sec.classList.add('hidden');
             });
             const targetSec = document.getElementById(sectionId) || document.getElementById('home');
             targetSec.classList.remove('hidden');
 
-            // Perbarui status aktif pada menu navigasi atas
             document.querySelectorAll('.nav-link').forEach(link => {
                 if (link.dataset.target === sectionId) {
                     link.classList.add('bg-purple-50', 'text-[#7d2ae8]', 'dark:bg-navy-800', 'dark:text-[#00c4cc]', 'font-semibold');
@@ -2394,10 +2365,8 @@
                 }
             });
 
-            // Tutup menu mobile jika sedang terbuka
             document.getElementById('mobile-menu').classList.add('hidden');
 
-            // Gulir ke atas dan jalankan animasi reveal
             window.scrollTo({ top: 0, behavior: 'smooth' });
             setTimeout(() => {
                 handleScrollEffects();
@@ -2405,7 +2374,6 @@
             }, 50);
         };
 
-        // Tangkap klik pada semua link navbar desktop dan mobile
         document.querySelectorAll('.nav-link, .mobile-link').forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -2427,7 +2395,6 @@
             mobileMenu.classList.toggle('hidden');
         });
 
-        // Scroll Reveal & Tombol Back-to-Top
         function handleScrollEffects() {
             const reveals = document.querySelectorAll('.reveal');
             const windowHeight = window.innerHeight;
@@ -2447,14 +2414,12 @@
         }
         window.addEventListener('scroll', handleScrollEffects);
 
-        // Inisialisasi saat halaman selesai dimuat
         window.onload = async function() {
             document.getElementById('current-year').textContent = new Date().getFullYear();
             renderAll();
             navigateToSection('home');
             await initFirebase();
 
-            // Sembunyikan loader
             const loader = document.getElementById('loader');
             loader.style.opacity = '0';
             loader.style.visibility = 'hidden';
